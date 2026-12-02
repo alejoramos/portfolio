@@ -1,838 +1,366 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Eddy Ramos | Junior Front-End Developer</title>
-  <meta name="description" content="Junior front-end developer. I build responsive websites and front-end apps, from plain HTML and CSS through to React and TypeScript. Looking for a junior front-end role or an internship.">
-  <meta name="author" content="Eddy Ramos">
-  <meta name="theme-color" content="#f2f0ea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
-
-  <!-- Link previews. The image has to be an absolute URL or the scrapers ignore it. -->
+  <title>Eddy Ramos | Websites and Media</title>
+  <meta name="description" content="Eddy Ramos, front-end developer and Digital Media graduate. Choose the web portfolio or the media reel.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Eddy Ramos | Junior Front-End Developer">
-  <meta property="og:description" content="I build responsive websites and front-end apps, from plain HTML and CSS through to React and TypeScript. Looking for a junior front-end role or an internship.">
-  <meta property="og:image" content="https://eddy-dev.netlify.app/images/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Eddy Ramos, junior front-end developer.">
-  <meta property="og:site_name" content="Eddy Ramos">
+  <meta property="og:title" content="Eddy Ramos | Websites and Media">
+  <meta property="og:description" content="Front-end builds on one side, film, motion, design and photography on the other.">
   <meta property="og:url" content="https://eddy-dev.netlify.app/">
-  <link rel="canonical" href="https://eddy-dev.netlify.app/">
+  <meta property="og:image" content="https://eddy-dev.netlify.app/images/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Eddy Ramos | Junior Front-End Developer">
-  <meta name="twitter:description" content="I build responsive websites and front-end apps, from plain HTML and CSS through to React and TypeScript. Looking for a junior front-end role or an internship.">
-  <meta name="twitter:image" content="https://eddy-dev.netlify.app/images/og-cover.jpg">
-
+  <link rel="canonical" href="https://eddy-dev.netlify.app/">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Bricolage+Grotesque:wght@700&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500&display=swap">
+  <style>
+    /* Two portfolios, two identities: the web side borrows the web portfolio's
+       paper and blue, the media side the reel's black and record red. */
+    :root {
+      --paper: #f2f0ea;
+      --ink: #16161a;
+      --blue: #0072c8;
+      --black: #0a0a0c;
+      --red: #ff4a3d;
+      --split: 50%;
+      --ease: cubic-bezier(0.65, 0, 0.2, 1);
+    }
 
-  <script>
-    // Runs before the first paint so the page never flashes the wrong theme,
-    // and so content is only hidden for the reveal animation when JS is available.
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) { saved = null; }
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
-      document.documentElement.classList.add('js');
-    })();
-  </script>
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--black);
+      font-family: "Instrument Sans", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+
+    .split {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--split) minmax(0, 1fr);
+      height: 100vh;
+      height: 100svh;
+      transition: grid-template-columns 0.7s var(--ease);
+    }
+
+    /* hovering or focusing a side gives it the room; choosing one fills the screen */
+    .split:has(.side-web:hover, .side-web:focus-visible) { --split: 64%; }
+    .split:has(.side-media:hover, .side-media:focus-visible) { --split: 36%; }
+    .split.go-web { --split: 100%; }
+    .split.go-media { --split: 0%; }
+
+    .side {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-width: 0;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 64px);
+      text-decoration: none;
+    }
+
+    .side:focus-visible { outline: none; }
+    .side:focus-visible .side-go { outline: 2px solid currentColor; outline-offset: 6px; }
+
+    .side-copy {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 12px;
+      width: min(440px, 100%);
+    }
+
+    .side-title { line-height: 0.9; }
+    .side-sub { max-width: 34ch; font-size: clamp(0.98rem, 0.9rem + 0.3vw, 1.12rem); line-height: 1.5; }
+
+    .side-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      margin-top: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: gap 0.3s ease;
+    }
+    .side:hover .side-go { gap: 16px; }
+    .side-go svg { width: 16px; height: 16px; }
+
+    /* -- Web side --------------------------------------------------------- */
+
+    .side-web { background: var(--paper); color: var(--ink); }
+
+    .side-web .side-copy {
+      padding: 22px 24px 24px;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      box-shadow: 0 24px 50px -30px rgba(22, 22, 26, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .side-web .side-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .side-web .side-title em { font-style: normal; color: var(--blue); }
+    .side-web .side-sub { color: #55565c; }
+    .side-web .side-go { background: var(--ink); color: var(--paper); }
+
+    /* the projects themselves, drifting past at an angle */
+    .wall {
+      position: absolute;
+      inset: -30% -20%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      transform: rotate(-11deg);
+      opacity: 0.95;
+    }
+
+    .wall-col { display: grid; gap: 22px; align-content: start; }
+    .wall img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px -22px rgba(22, 22, 26, 0.55);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .wall-col { animation: drift 38s linear infinite; }
+      .wall-col:nth-child(2) { animation-direction: reverse; animation-duration: 46s; }
+      .wall-col:nth-child(3) { animation-duration: 42s; }
+    }
+
+    /* each column holds its images twice, so moving up by half loops cleanly */
+    @keyframes drift {
+      to { transform: translateY(calc(-50% - 11px)); }
+    }
+
+    /* -- Media side ------------------------------------------------------- */
+
+    .side-media { background: var(--black); color: #ecebe6; }
+
+    .side-media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.5s ease;
+    }
+    .side-media:hover video { opacity: 0.9; }
+
+    .side-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.15) 30%, rgba(10, 10, 12, 0.9));
+    }
+
+    .side-media .side-title {
+      font-family: "Archivo", "Arial Narrow", sans-serif;
+      font-size: clamp(2.4rem, 5.6vw, 4.8rem);
+      font-weight: 800;
+      font-stretch: 125%;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .side-media .side-sub { color: #c9c8c2; }
+    .side-media .side-go { background: var(--red); color: #fff; }
+
+    .rec {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--red);
+      font-variant-numeric: tabular-nums;
+    }
+    .rec::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .rec::before { animation: blink 1.4s steps(2, jump-none) infinite; }
+    }
+    @keyframes blink { 50% { opacity: 0.15; } }
+
+    /* -- The name on the seam, following it as the split moves -------------- */
+
+    .seam {
+      position: absolute;
+      top: clamp(22px, 4vw, 44px);
+      left: var(--split);
+      z-index: 5;
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      padding: 14px 22px 12px;
+      border-radius: 16px;
+      background: var(--ink);
+      color: var(--paper);
+      text-align: center;
+      transform: translateX(-50%);
+      transition: left 0.7s var(--ease), opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .seam h1 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .seam p { margin: 0; font-size: 0.86rem; color: #b9b8b2; white-space: nowrap; }
+    .go-web .seam, .go-media .seam { opacity: 0; }
+
+    /* -- Phones: the same split, stacked ------------------------------------ */
+
+    @media (max-width: 760px), (max-aspect-ratio: 4 / 5) {
+      .split {
+        grid-template-columns: none;
+        grid-template-rows: var(--split) minmax(0, 1fr);
+        transition-property: grid-template-rows;
+      }
+
+      .side { padding: 20px 18px 22px; }
+      /* web copy at the top of its half, media copy at the bottom: the name sits between */
+      .side-web { align-items: flex-start; }
+      .side-copy { gap: 6px; }
+      .side-web .side-copy { padding: 16px 18px 18px; border-radius: 14px; }
+      .side-sub { font-size: 0.95rem; }
+      .side-go { margin-top: 6px; padding: 10px 16px; }
+
+      .seam {
+        top: var(--split);
+        left: 50%;
+        padding: 10px 18px 9px;
+        transform: translate(-50%, -50%);
+        transition: top 0.7s var(--ease), opacity 0.3s ease;
+      }
+
+      .wall { inset: -40% -40%; }
+    }
+
+    @media (max-width: 760px) and (max-height: 700px) {
+      .side-sub { display: none; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- Icons live here as inline SVG, so the page does not load an icon font. -->
-  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 5v14M19 12l-7 7-7-7"/>
-    </symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 19V5M5 12l7-7 7 7"/>
-    </symbol>
-    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </symbol>
-    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M7 17 17 7M9 7h8v8"/>
-    </symbol>
-    <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-    </symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>
-    </symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 20.5l1.6-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
-    </symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.75-1.95C21.5 8.75 23 11 23 14.4V21h-4v-5.9c0-1.4-.03-3.2-2-3.2s-2.3 1.53-2.3 3.1V21h-4V9Z"/>
-    </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-    </symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
-    </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M4 7h16M4 12h16M4 17h16"/>
-    </symbol>
-    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <path d="M6 6l12 12M18 6L6 18"/>
-    </symbol>
-  </svg>
-
-  <header class="masthead" id="masthead">
-    <div class="shell masthead-inner">
-      <a href="#top" class="brand" aria-label="Eddy Ramos, back to top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Eddy Ramos</span>
-      </a>
-
-      <nav class="primary-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#certs">Certifications</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-resume" href="eddy-ramos-resume.pdf" target="_blank" rel="noopener noreferrer">
-          Resume
-          <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-          <span class="sr-only">(PDF, opens in a new tab)</span>
-        </a>
-      </nav>
-
-      <div class="masthead-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
-          <svg class="icon icon-light" aria-hidden="true"><use href="#i-moon"/></svg>
-          <svg class="icon icon-dark" aria-hidden="true"><use href="#i-sun"/></svg>
-        </button>
-
-        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-          <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
-          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="scroll-rule" aria-hidden="true"><span id="scroll-progress"></span></div>
-  </header>
-
-  <div class="mobile-menu" id="mobile-menu" hidden>
-    <nav class="mobile-menu-inner" aria-label="Mobile">
-      <a href="#work">Selected work</a>
-      <a href="#about">About</a>
-      <a href="#builds">Other builds</a>
-      <a href="#toolkit">Toolkit</a>
-      <a href="#certs">Certifications</a>
-      <a href="#contact">Contact</a>
-      <a href="eddy-ramos-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-    </nav>
-  </div>
-
-  <main id="main">
-    <!-- ============================== HERO ============================== -->
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <h1 class="hero-title">
-          <span class="line"><span>I turn ideas into</span></span>
-          <span class="line"><span>websites people</span></span>
-          <span class="line"><span><em>actually use</em>.</span></span>
-        </h1>
-
-        <div class="hero-copy">
-          <p class="lede">
-            I'm Eddy Ramos, a front-end developer. I build responsive sites and front-end apps,
-            from plain HTML and CSS through to React and TypeScript.
-          </p>
-
-          <p class="lede-secondary">
-            Below are four projects, one of them for a real client, and how each is put together.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-down" href="#work">
-              See the work
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
-          </div>
+  <main class="split" id="split">
+    <a class="side side-web" href="web/" data-go="web">
+      <div class="wall" aria-hidden="true">
+        <div class="wall-col">
+          <img src="images/carts/kineta.webp" alt="" width="960" height="600">
+          <img src="images/carts/sports.webp" alt="" width="960" height="600">
+          <img src="images/carts/tasks.webp" alt="" width="960" height="600">
+          <img src="images/carts/kineta.webp" alt="" width="960" height="600">
+          <img src="images/carts/sports.webp" alt="" width="960" height="600">
+          <img src="images/carts/tasks.webp" alt="" width="960" height="600">
         </div>
-
-        <aside class="hero-index" aria-labelledby="hero-index-title">
-          <p class="hero-index-title" id="hero-index-title">Selected work</p>
-          <ol class="hero-index-list">
-            <li>
-              <a href="#project-rollinglawns">
-                <span class="idx">01</span>
-                <span class="name">Rolling Lawns Farm</span>
-                <span class="kind">Client work</span>
-              </a>
-            </li>
-            <li>
-              <a href="#project-kineta">
-                <span class="idx">02</span>
-                <span class="name">KINETA</span>
-                <span class="kind">React storefront</span>
-              </a>
-            </li>
-            <li>
-              <a href="#project-grouchys">
-                <span class="idx">03</span>
-                <span class="name">Grouchy's Public House</span>
-                <span class="kind">Proposal</span>
-              </a>
-            </li>
-            <li>
-              <a href="#project-tasks">
-                <span class="idx">04</span>
-                <span class="name">Task Dashboard</span>
-                <span class="kind">JavaScript app</span>
-              </a>
-            </li>
-          </ol>
-        </aside>
-      </div>
-    </section>
-
-
-
-
-
-
-
-
-
-    <!-- ============================== SELECTED WORK ============================== -->
-    <section class="section section-work" id="work">
-      <div class="shell">
-        <header class="section-head" data-reveal>
-          <p class="section-label"><span class="section-number">01</span> Selected work</p>
-          <h2 class="section-title">Four projects.</h2>
-        </header>
-      </div>
-
-      <article class="project project-split" id="project-rollinglawns">
-        <div class="shell project-split-grid">
-          <div class="project-col" data-reveal>
-            <div class="project-head">
-              <p class="project-index">01</p>
-              <div>
-                <h3 class="project-title">Rolling Lawns Farm</h3>
-              </div>
-            </div>
-
-            <div class="project-summary">
-              <p>
-                A website for Rolling Lawns Farm, a dairy that supplies milk and ice cream to
-                markets and restaurants. It presents the product range and makes the tours at the
-                farm and the Milk House easy to find.
-              </p>
-
-              <div class="project-links">
-                <a class="btn btn-primary" href="https://www.rollinglawns.farm/" target="_blank" rel="noopener noreferrer">
-                  Visit the site
-                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </div>
-            </div>
-
-            <dl class="spec">
-              <div><dt>Type</dt><dd>Client website</dd></div>
-              <div><dt>Built with</dt><dd>Wix, HTML, CSS</dd></div>
-              <div><dt>Focus</dt><dd>Product discovery and tour booking</dd></div>
-            </dl>
-          </div>
-
-          <figure class="frame" data-reveal>
-            <figcaption class="frame-bar">
-              <span class="frame-path">rollinglawns.farm</span>
-            </figcaption>
-            <img src="images/rollinglawns.jpg" alt="Rolling Lawns Farm homepage: the heading From Our Farm To Your Table above a photo of their milk bottles, cream and ice cream laid out on a warm background." width="1600" height="1006" loading="lazy" decoding="async">
-          </figure>
+        <div class="wall-col">
+          <img src="images/carts/rollinglawns.webp" alt="" width="960" height="600">
+          <img src="images/carts/grouchys.webp" alt="" width="960" height="600">
+          <img src="images/carts/weather.webp" alt="" width="960" height="600">
+          <img src="images/carts/rollinglawns.webp" alt="" width="960" height="600">
+          <img src="images/carts/grouchys.webp" alt="" width="960" height="600">
+          <img src="images/carts/weather.webp" alt="" width="960" height="600">
         </div>
-      </article>
-
-      <article class="project project-split project-flip" id="project-kineta">
-        <div class="shell project-split-grid">
-          <div class="project-col" data-reveal>
-            <div class="project-head">
-              <p class="project-index">02</p>
-              <div>
-                <h3 class="project-title">KINETA</h3>
-              </div>
-            </div>
-
-            <div class="project-summary">
-              <p>
-                A concept storefront for a sportswear brand, covering the shopping flow from the
-                catalogue and its filters through to the cart and checkout. The checkout is
-                simulated, so no payment is processed.
-              </p>
-
-              <div class="project-links">
-                <a class="btn btn-primary" href="store/" target="_blank" rel="noopener noreferrer">
-                  View demo
-                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-                <a class="btn btn-ghost" href="https://github.com/alejoramos/portfolio/tree/main/store" target="_blank" rel="noopener noreferrer">
-                  Source
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </div>
-            </div>
-
-            <dl class="spec">
-              <div><dt>Type</dt><dd>Personal project</dd></div>
-              <div><dt>Built with</dt><dd>React, TypeScript, Tailwind CSS, GSAP, Three.js</dd></div>
-              <div><dt>Focus</dt><dd>Product filtering, cart and checkout</dd></div>
-            </dl>
-          </div>
-
-          <figure class="frame" data-reveal>
-            <figcaption class="frame-bar">
-              <span class="frame-path">kineta / src / pages / Home.tsx</span>
-            </figcaption>
-            <img src="images/store.jpg" alt="KINETA storefront: the brand name set very large in white across a cobalt field, with an athlete in orange kit standing in front of it." width="1600" height="1006" loading="lazy" decoding="async">
-          </figure>
-        </div>
-      </article>
-
-      <article class="project project-split" id="project-grouchys">
-        <div class="shell project-split-grid">
-          <div class="project-col" data-reveal>
-            <div class="project-head">
-              <p class="project-index">03</p>
-              <div>
-                <h3 class="project-title">Grouchy's Public House</h3>
-              </div>
-            </div>
-
-            <div class="project-summary">
-              <p>
-                A website for Grouchy's Public House, a steakhouse and bar. The design reflects the
-                restaurant's warm atmosphere and classic character, with easy access to the menu,
-                photo gallery and visitor information.
-              </p>
-
-              <div class="project-links">
-                <a class="btn btn-primary" href="grouchys/" target="_blank" rel="noopener noreferrer">
-                  View demo
-                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-                <a class="btn btn-ghost" href="https://github.com/alejoramos/portfolio/tree/main/grouchys" target="_blank" rel="noopener noreferrer">
-                  Source
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </div>
-            </div>
-
-            <dl class="spec">
-              <div><dt>Type</dt><dd>Client website</dd></div>
-              <div><dt>Built with</dt><dd>Astro, TypeScript, Tailwind CSS, GSAP, Three.js</dd></div>
-              <div><dt>Focus</dt><dd>Menu browsing and restaurant information</dd></div>
-            </dl>
-          </div>
-
-          <figure class="frame" data-reveal>
-            <figcaption class="frame-bar">
-              <span class="frame-path">grouchys / index.astro</span>
-            </figcaption>
-            <img src="images/grouchys.jpg" alt="Grouchy's Public House homepage: the heading Modern American dining, Old-fashioned soul in cream and gold beside a dark photo of a steak and a glass of whiskey." width="1600" height="1006" loading="lazy" decoding="async">
-          </figure>
-        </div>
-      </article>
-
-      <article class="project project-split project-flip" id="project-tasks">
-        <div class="shell project-split-grid">
-          <div class="project-col" data-reveal>
-            <div class="project-head">
-              <p class="project-index">04</p>
-              <div>
-                <h3 class="project-title">Task Dashboard</h3>
-              </div>
-            </div>
-
-            <div class="project-summary">
-              <p>
-                A task manager that keeps its list in the browser. Each task carries an owner, a due
-                date, a priority and notes, and the whole list can be searched, filtered and sorted.
-              </p>
-
-              <div class="project-links">
-                <a class="btn btn-primary" href="to-do list/index.html" target="_blank" rel="noopener noreferrer">
-                  View demo
-                  <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-                <a class="btn btn-ghost" href="https://github.com/alejoramos/portfolio/tree/main/to-do%20list" target="_blank" rel="noopener noreferrer">
-                  Source
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </div>
-            </div>
-
-            <dl class="spec">
-              <div><dt>Type</dt><dd>Personal project</dd></div>
-              <div><dt>Built with</dt><dd>HTML, CSS, JavaScript, localStorage</dd></div>
-              <div><dt>Focus</dt><dd>Task management, filtering and sorting</dd></div>
-            </dl>
-          </div>
-
-          <figure class="frame" data-reveal>
-            <figcaption class="frame-bar">
-              <span class="frame-path">to-do list / index.html</span>
-            </figcaption>
-            <img src="images/to-do-list.jpg" alt="Task Dashboard showing a list of tasks with owners, due dates and priority tags, above a progress bar." width="1400" height="1684" loading="lazy" decoding="async">
-          </figure>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============================== ABOUT ============================== -->
-    <section class="section section-about" id="about">
-      <div class="shell">
-        <header class="section-head" data-reveal>
-          <p class="section-label"><span class="section-number">02</span> About</p>
-          <h2 class="section-title">I care about how a website looks, feels, and works.</h2>
-        </header>
-
-        <div class="about-grid" data-reveal>
-          <div class="about-body">
-            <p>
-              My degree covered design, media and communication alongside web development, and
-              front-end is the part I stayed with. What I enjoy is the build itself: the layout, the
-              styling, the interactions, and getting it to hold together across screen sizes.
-            </p>
-            <p>
-              Most of what I know comes from building the projects above and reading how other
-              people solve the same problems. I work in plain HTML, CSS and JavaScript, and in React
-              with TypeScript.
-            </p>
-          </div>
-
-          <dl class="about-facts">
-            <div>
-              <dt>Degree</dt>
-              <dd>Digital Media with a Business minor, Greenville University</dd>
-            </div>
-            <div>
-              <dt>Graduated</dt>
-              <dd>May 2026</dd>
-            </div>
-            <div>
-              <dt>Languages</dt>
-              <dd>English and Spanish</dd>
-            </div>
-            <div>
-              <dt>Looking for</dt>
-              <dd>Junior front-end role or internship</dd>
-            </div>
-          </dl>
-
-          <figure class="about-portrait">
-            <img src="images/profile-web.jpg" alt="Eddy Ramos, smiling, wearing glasses and a navy jacket over a light blue shirt." width="640" height="640" loading="lazy" decoding="async">
-          </figure>
+        <div class="wall-col">
+          <img src="images/carts/barbershop.webp" alt="" width="960" height="600">
+          <img src="images/carts/bjj.webp" alt="" width="960" height="600">
+          <img src="images/carts/kineta.webp" alt="" width="960" height="600">
+          <img src="images/carts/barbershop.webp" alt="" width="960" height="600">
+          <img src="images/carts/bjj.webp" alt="" width="960" height="600">
+          <img src="images/carts/kineta.webp" alt="" width="960" height="600">
         </div>
       </div>
-    </section>
+      <span class="side-copy">
+        <span class="side-title">Web<em>sites</em></span>
+        <span class="side-sub">Eight front-end builds, from a client site for a dairy farm to a React storefront.</span>
+        <span class="side-go">Open the web portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </span>
+    </a>
 
-    <!-- ============================== OTHER BUILDS ============================== -->
-    <section class="section section-builds" id="builds">
-      <div class="shell">
-        <header class="section-head" data-reveal>
-          <p class="section-label"><span class="section-number">03</span> Other builds</p>
-          <h2 class="section-title">Smaller sites and apps.</h2>
-        </header>
+    <a class="side side-media" href="media/" data-go="media">
+      <video src="media/assets/video/montage.mp4" poster="media/assets/img/montage-poster.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <span class="side-copy">
+        <span class="rec" id="rec">00:00:00:00</span>
+        <span class="side-title">Media</span>
+        <span class="side-sub">Short films, motion graphics, graphic design and photography.</span>
+        <span class="side-go">Play the media reel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </span>
+    </a>
 
-        <ul class="build-list" data-reveal>
-          <li class="build">
-            <a class="build-link" href="sports/index.html" target="_blank" rel="noopener noreferrer">
-              <img src="images/sports.jpg" alt="Momentum Athletics homepage: a full width photo of club members under the oversized headline You don't need to have been the sporty one." width="1600" height="1006" loading="lazy" decoding="async">
-              <span class="build-main">
-                <span class="build-name">Momentum Athletics<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-                <span class="build-desc">
-                  A five page site for a community sports club. One shared stylesheet covers the
-                  header, buttons and spacing across all five pages, and a scroll driven list swaps
-                  the photo held in the sticky column beside it.
-                </span>
-              </span>
-              <span class="build-tech">HTML, CSS, JS, GSAP</span>
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-
-          <li class="build">
-            <a class="build-link" href="barbershop/index.html" target="_blank" rel="noopener noreferrer">
-              <img src="images/barbershop.jpg" alt="Leland Barbers homepage: the shop name set very large in bone over a dark photo of a barber mid cut." width="1600" height="1000" loading="lazy" decoding="async">
-              <span class="build-main">
-                <span class="build-name">Leland Barbers<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-                <span class="build-desc">
-                  A barbershop site built around booking. Recent cuts swap from the before photo to
-                  the after on hover, with a switch for touch screens, and the opening hours work out
-                  from one array whether the shop is open right now.
-                </span>
-              </span>
-              <span class="build-tech">HTML, CSS, JS, GSAP</span>
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-
-          <li class="build">
-            <a class="build-link" href="bjj/index.html" target="_blank" rel="noopener noreferrer">
-              <img src="images/bjj.jpg" alt="BJJ Basics academy site: a full bleed photo of a beginners class under the headline Everyone here started as a beginner." width="1600" height="1006" loading="lazy" decoding="async">
-              <span class="build-main">
-                <span class="build-name">BJJ Basics<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-                <span class="build-desc">
-                  A site for a jiu-jitsu academy, built to read like the real thing rather than a
-                  demo. The training photos sit in a horizontal track that scrolls sideways while
-                  the section is pinned, and becomes a normal swipeable row on a phone.
-                </span>
-              </span>
-              <span class="build-tech">GSAP, ScrollTrigger</span>
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-
-          <li class="build">
-            <a class="build-link" href="weather-app/index.html" target="_blank" rel="noopener noreferrer">
-              <img src="images/weather-app.jpg" alt="Weather App showing the current conditions for a city above a five day forecast." width="1600" height="1006" loading="lazy" decoding="async">
-              <span class="build-main">
-                <span class="build-name">Weather App<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span>
-                <span class="build-desc">
-                  Search a city and get the weather right now plus a five day forecast, from the
-                  OpenWeather API. The whole page switches between English and Spanish without
-                  reloading, and the background colour changes with the weather.
-                </span>
-              </span>
-              <span class="build-tech">JS, fetch, API</span>
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================== TOOLKIT ============================== -->
-    <section class="section section-toolkit" id="toolkit">
-      <div class="shell">
-        <header class="section-head" data-reveal>
-          <p class="section-label"><span class="section-number">04</span> Toolkit</p>
-          <h2 class="section-title">What I work with.</h2>
-        </header>
-
-        <dl class="toolkit" data-reveal>
-          <div>
-            <dt>Core</dt>
-            <dd>
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>TypeScript</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Layout and UI</dt>
-            <dd>
-              <span>CSS Grid</span>
-              <span>Flexbox</span>
-              <span>Responsive design</span>
-              <span>Tailwind CSS</span>
-            </dd>
-          </div>
-          <div>
-            <dt>React</dt>
-            <dd>
-              <span>React</span>
-              <span>React Router</span>
-              <span>Zustand</span>
-              <span>Vite</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Motion</dt>
-            <dd>
-              <span>GSAP</span>
-              <span>ScrollTrigger</span>
-              <span>Framer Motion</span>
-              <span>Three.js</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Tools</dt>
-            <dd>
-              <span>Git</span>
-              <span>GitHub</span>
-              <span>VS Code</span>
-              <span>npm</span>
-              <span>Netlify</span>
-            </dd>
-          </div>
-          <!-- Add a "Learning" row here when there are things you are working through. -->
-        </dl>
-      </div>
-    </section>
-
-    <!-- ============================== CERTIFICATIONS ============================== -->
-    <!-- Course names stay in Spanish to match the certificates and their
-         verification pages. Thumbnails are 640px; the lightbox loads the full PNG. -->
-    <section class="section section-certs" id="certs">
-      <div class="shell">
-        <header class="section-head" data-reveal>
-          <p class="section-label"><span class="section-number">05</span> Certifications</p>
-          <h2 class="section-title">What I have studied.</h2>
-          <p class="section-note">
-            Courses I have finished, in order. Every one has a link that checks it against
-            EducaciónIT directly, so you do not have to take my word for it.
-          </p>
-        </header>
-
-        <ol class="certs" data-reveal>
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">01</span>
-
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/desarrollo-web-html.png"
-                    aria-label="View the Desarrollo Web con HTML certificate full size">
-              <img src="images/certs/desarrollo-web-html-thumb.jpg" alt="Certificate for Desarrollo Web con HTML, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
-
-            <div class="cert-body">
-              <h3 class="cert-name">Desarrollo Web con HTML</h3>
-              <p class="cert-what">Web development with HTML</p>
-            </div>
-
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>March 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/82034" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">02</span>
-
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/javascript-desde-cero.png"
-                    aria-label="View the Javascript desde cero certificate full size">
-              <img src="images/certs/javascript-desde-cero-thumb.jpg" alt="Certificate for Javascript desde cero, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
-
-            <div class="cert-body">
-              <h3 class="cert-name">Javascript desde cero</h3>
-              <p class="cert-what">JavaScript from scratch</p>
-            </div>
-
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>March 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/80748" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">03</span>
-
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/maquetador-web-avanzado.png"
-                    aria-label="View the Maquetador Web Avanzado certificate full size">
-              <img src="images/certs/maquetador-web-avanzado-thumb.jpg" alt="Certificate for Maquetador Web Avanzado, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
-
-            <div class="cert-body">
-              <h3 class="cert-name">Maquetador Web Avanzado</h3>
-              <p class="cert-what">Advanced layout with HTML and CSS</p>
-            </div>
-
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>May 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/84203" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
-
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">04</span>
-
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/javascript-desarrollador-avanzado.png"
-                    aria-label="View the Javascript Desarrollador Avanzado certificate full size">
-              <img src="images/certs/javascript-desarrollador-avanzado-thumb.jpg" alt="Certificate for Javascript Desarrollador Avanzado, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
-
-            <div class="cert-body">
-              <h3 class="cert-name">Javascript Desarrollador Avanzado</h3>
-              <p class="cert-what">Advanced JavaScript development</p>
-            </div>
-
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>October 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/85635" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============================== CONTACT ============================== -->
-    <section class="section section-contact" id="contact">
-      <div class="shell">
-        <header class="section-head" data-reveal>
-          <p class="section-label"><span class="section-number">06</span> Contact</p>
-          <h2 class="section-title">Get in touch.</h2>
-          <p class="section-note">
-            I'm looking for a junior front-end role or an internship. If you have one open, or you
-            want to talk through anything above, I'd like to hear from you.
-          </p>
-        </header>
-
-        <div class="contact-grid" data-reveal>
-          <form class="contact-form" id="contact-form" action="https://formspree.io/f/mwvradqy" method="POST" novalidate>
-            <div class="field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
-              <p class="field-error" id="name-error" hidden>Please add your name.</p>
-            </div>
-
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
-              <p class="field-error" id="email-error" hidden>Please add a valid email address.</p>
-            </div>
-
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="6" required></textarea>
-              <p class="field-hint">A couple of lines is plenty.</p>
-              <p class="field-error" id="message-error" hidden>Please add a short message.</p>
-            </div>
-
-            <!-- Spam trap. Real people never see or fill this in. -->
-            <p class="honeypot" aria-hidden="true">
-              <label for="company-website">Do not fill this in</label>
-              <input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off">
-            </p>
-
-            <button class="btn btn-primary btn-submit" type="submit" id="submit-btn">
-              Send message
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </button>
-
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-
-          <aside class="contact-direct">
-            <h3>Or find me here</h3>
-            <ul class="contact-links">
-              <!-- This email came from your account. To keep it private, delete this
-                   item and the footer link. -->
-              <li>
-                <a href="mailto:eddyalejramos@gmail.com">
-                  <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-                  <span class="link-label">Email</span>
-                  <span class="link-value">eddyalejramos@gmail.com</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/alejoramos" target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-                  <span class="link-label">GitHub</span>
-                  <span class="link-value">@alejoramos<svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></span>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/eddy-alejandro-ramos-94610815a/" target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                  <span class="link-label">LinkedIn</span>
-                  <span class="link-value">Eddy Alejandro Ramos<svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></span>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.link/mn6ror" target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-                  <span class="link-label">WhatsApp</span>
-                  <span class="link-value">Message me<svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></span>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
-
-            <p class="contact-aside-note">
-              Email is the surest way to reach me. WhatsApp works too if it is quicker for you.
-            </p>
-          </aside>
-        </div>
-      </div>
-    </section>
+    <header class="seam">
+      <h1>Eddy Ramos</h1>
+      <p>What would you like to see?</p>
+    </header>
   </main>
 
-  <!-- Opened by the certificate thumbnails. Stays out of the way until then. -->
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Close">
-      <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-    </button>
-    <img class="lightbox-img" id="lightbox-img" src="" alt="">
-  </div>
+  <script>
+    (function () {
+      var split = document.getElementById('split');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var video = document.querySelector('.side-media video');
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div class="footer-identity">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <p><strong>Eddy Ramos</strong><br>Junior front-end developer</p>
-      </div>
+      if (!still) {
+        var attempt = video.play();
+        if (attempt) attempt.catch(function () {});
 
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#certs">Certifications</a>
-        <a href="#contact">Contact</a>
-        <a href="https://github.com/alejoramos" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/eddy-alejandro-ramos-94610815a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="eddy-ramos-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-        <a href="mailto:eddyalejramos@gmail.com">Email</a>
-      </nav>
+        // the record counter runs off the montage itself, so it matches the picture
+        var rec = document.getElementById('rec');
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        video.addEventListener('timeupdate', function () {
+          var f = Math.floor(video.currentTime * 24);
+          rec.textContent = '00:' + pad(Math.floor(f / 1440) % 60) + ':' + pad(Math.floor(f / 24) % 60) + ':' + pad(f % 24);
+        });
+      }
 
-      <p class="footer-note">&copy; 2026 Eddy Ramos</p>
-    </div>
-  </footer>
+      // the chosen side fills the screen before the page changes
+      split.querySelectorAll('[data-go]').forEach(function (side) {
+        side.addEventListener('click', function (event) {
+          if (still || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+          event.preventDefault();
+          split.classList.add('go-' + side.getAttribute('data-go'));
+          window.setTimeout(function () { window.location.href = side.href; }, 620);
+        });
+      });
 
-  <button class="to-top" id="to-top" type="button" aria-label="Back to top">
-    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-  </button>
-
-  <script src="js/main.js" defer></script>
+      // coming back with the browser's back button must not show a half-open split
+      window.addEventListener('pageshow', function () { split.classList.remove('go-web', 'go-media'); });
+    })();
+  </script>
 </body>
 </html>

@@ -467,55 +467,49 @@ a {
   margin-top: 32px;
 }
 
-.hero-index {
+/* a way across to the media reel, beside the intro copy */
+.hero-media {
   grid-column: 2;
-  border-top: 2px solid var(--ink);
-  padding-top: 14px;
-}
-
-.hero-index-title {
-  margin-bottom: 4px;
-  color: var(--ink-muted);
-  font-size: 0.86rem;
-  font-weight: 500;
-}
-
-.hero-index-list a {
+  align-self: end;
   display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 2px 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--rule-soft);
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--paper-raised);
   text-decoration: none;
-  transition: padding-left 0.22s ease;
+  transition: border-color 0.2s ease, transform 0.25s ease;
 }
 
-.hero-index-list a:hover {
-  padding-left: 8px;
+.hero-media:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
 }
 
-.hero-index-list .idx {
-  grid-row: span 2;
-  padding-top: 2px;
-  color: var(--accent-ink);
-  font-size: 0.82rem;
-  font-weight: 600;
+.hero-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.hero-index-list .name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
-}
-
-.hero-index-list a:hover .name {
-  color: var(--accent-ink);
-}
-
-.hero-index-list .kind {
+.hero-media-text {
   color: var(--ink-muted);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.hero-media-text strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 /* -- 7. Section scaffolding ---------------------------------------------- */
@@ -622,75 +616,338 @@ a {
   font-weight: 500;
 }
 
-/* -- 9. Projects --------------------------------------------------------- */
+/* -- 9. Work: the cartridge console --------------------------------------- */
+/* Pick a cartridge off the shelf, it drops into the slot on top of the monitor,
+   the screen boots in that site's colours and a recording of the site plays. */
 
-.section-work {
-  padding-bottom: clamp(48px, 6vw, 84px);
+.section-work .section-head {
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 
-.project {
-  padding-block: clamp(48px, 6vw, 88px);
+.console {
+  --cart-w: clamp(96px, 9.4vw, 128px);
+  --dock-rise: calc(var(--cart-w) * 0.62);
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr);
+  grid-template-areas:
+    "shelf shelf"
+    "deck info";
+  gap: clamp(28px, 3.5vw, 48px) clamp(28px, 4vw, 60px);
+  align-items: start;
+  /* the flying cartridge must never widen the page mid-animation */
+  overflow-x: clip;
 }
 
-.project + .project {
-  border-top: 1px solid var(--rule-soft);
+.deck {
+  grid-area: deck;
+  position: relative;
+  padding-top: var(--dock-rise);
 }
 
-.project-head {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-
-.project-index {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--accent);
-}
-
-
-.project-title {
-  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
-}
-
-/* A quiet frame around every screenshot, labelled with the real path */
-.frame {
-  margin: 0;
-  border: 1px solid var(--rule);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow-frame);
-  overflow: hidden;
-}
-
-.frame-bar {
-  padding: 9px 14px;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper-band);
-}
-
-.frame-path {
+/* the stand under the monitor */
+.deck::after {
+  content: "";
   display: block;
-  color: var(--ink-muted);
+  width: 24%;
+  height: 18px;
+  margin: 0 auto;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#2c2d33, #18191d);
+}
+
+.monitor {
+  position: relative;
+  z-index: 1;
+  padding: 12px 12px 28px;
+  border-radius: 18px;
+  background: #1b1c20;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-frame);
+}
+
+/* the slot the cartridge drops into */
+.monitor::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: calc(10% - 8px);
+  width: calc(var(--cart-w) + 16px);
+  height: 12px;
+  border-radius: 6px 6px 0 0;
+  background: #0f1013;
+}
+
+/* power light */
+.monitor::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 8px #3ddc84;
+}
+
+.monitor-screen {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+
+.monitor-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #25262b;
+  color: #a9abb2;
   font-family: var(--font-mono);
   font-size: 0.72rem;
+}
+
+.monitor-bar::before {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 8px;
+  background: radial-gradient(circle, #5b5d64 3.5px, transparent 4px) 0 0 / 12px 8px repeat-x;
+}
+
+.monitor-url {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* screenshots keep their own proportions, so nothing is cropped or stretched */
-.frame img {
-  width: 100%;
-  height: auto;
+.monitor-view {
+  position: relative;
+  aspect-ratio: 16 / 10;
 }
 
+.monitor-view video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
 
-.project-summary p {
+.monitor-boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--cart, #111);
+  color: var(--cart-ink, #fff);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.monitor-boot span {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.monitor-boot i {
+  position: relative;
+  width: 120px;
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cart-ink, #fff) 25%, transparent);
+}
+
+.monitor-boot i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cart-ink, #fff);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.is-booting .monitor-boot { animation: boot 1s ease both; }
+.is-booting .monitor-boot i::after { animation: load 0.62s 0.12s ease-in-out both; }
+
+@keyframes boot {
+  0% { opacity: 0; }
+  10%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes load {
+  to { transform: scaleX(1); }
+}
+
+/* the copy of the chosen cartridge, half inside the monitor */
+.docked {
+  position: absolute;
+  top: 0;
+  right: 10%;
+  z-index: 0;
+  width: var(--cart-w);
+}
+
+/* -- The shelf and its cartridges -- */
+
+.shelf {
+  grid-area: shelf;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 22px);
+  padding: 0 clamp(8px, 2vw, 26px) 14px;
+  border-bottom: 12px solid var(--paper-band);
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.shelf li {
+  border-radius: 10px;
+  filter: drop-shadow(0 10px 8px rgba(22, 22, 26, 0.16));
+}
+
+.shelf li:has(.cart:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.cart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  padding: 20% 9% 0;
+  border: 0;
+  border-radius: 9px 9px 4px 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 7px) 72% 5% / 44% 8% no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 32%),
+    var(--cart);
+  color: var(--cart-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* the narrower connector edge at the bottom */
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 90% 88%, 90% 100%, 10% 100%, 10% 88%, 0 88%);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.cart:focus-visible {
+  outline: none;
+}
+
+.cart-no {
+  position: absolute;
+  top: 5.5%;
+  left: 9%;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.cart-label {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+  background: #000;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cart-ink) 28%, transparent);
+}
+
+.cart-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cart-name {
+  margin-top: 9%;
+  font-family: var(--font-display);
+  font-size: clamp(0.66rem, 0.88vw, 0.84rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .cart:hover {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+/* the cartridge in the console leaves an empty spot on the shelf */
+.js .cart[aria-pressed="true"] {
+  background: transparent;
+  clip-path: none;
+  outline: 2px dashed var(--rule);
+  outline-offset: -2px;
+  transform: none;
+  cursor: default;
+}
+
+.js .cart[aria-pressed="true"] > * {
+  visibility: hidden;
+}
+
+.docked .cart {
+  cursor: default;
+  transform-origin: 0 0;
+}
+
+/* -- Project details beside the monitor -- */
+
+.cart-info {
+  grid-area: info;
+  padding-top: var(--dock-rise);
+}
+
+.project + .project {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--rule);
+}
+
+.js .project + .project {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.project.is-entering {
+  animation: fadeUp 0.45s ease both;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.project-index {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.project-title {
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+}
+
+.project-summary {
   max-width: 56ch;
-  font-size: 1.06rem;
+  margin-bottom: 22px;
+  font-size: 1.02rem;
 }
 
 .project-links {
@@ -707,9 +964,9 @@ a {
 
 .spec > div {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   gap: 4px 18px;
-  padding: 12px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--rule-soft);
 }
 
@@ -722,102 +979,6 @@ a {
   margin: 0;
   font-size: 0.95rem;
   font-weight: 500;
-}
-
-/* Split projects: copy on one side, frame on the other, sides alternate */
-.project-split-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-
-.project-flip .project-col {
-  order: 2;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* -- 10. Other builds ---------------------------------------------------- */
-
-.build-list {
-  border-top: 1px solid var(--rule);
-}
-
-.build-link {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 28px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--rule-soft);
-  text-decoration: none;
-  transition: padding-left 0.25s ease;
-}
-
-.build-link:hover {
-  padding-left: 10px;
-}
-
-.build-link img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-  border: 1px solid var(--rule);
-  filter: saturate(0.6);
-  transition: filter 0.3s ease;
-}
-
-.build-link:hover img {
-  filter: saturate(1);
-}
-
-.build-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.build-name .icon {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  transition: transform 0.25s ease, color 0.2s ease;
-}
-
-.build-link:hover .build-name .icon {
-  color: var(--accent);
-  transform: translate(2px, -2px);
-}
-
-.build-desc {
-  display: block;
-  max-width: 60ch;
-  margin-top: 5px;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
-}
-
-.build-tech {
-  color: var(--ink-muted);
-  font-size: 0.88rem;
-  white-space: nowrap;
 }
 
 /* -- 11. Toolkit --------------------------------------------------------- */
@@ -1174,23 +1335,17 @@ textarea {
 }
 
 .js .hero-copy,
-.js .hero-index {
+.js .hero-media {
   opacity: 0;
   animation: fadeUp 0.7s ease forwards;
 }
 
 .js .hero-copy  { animation-delay: 0.36s; }
-.js .hero-index { animation-delay: 0.46s; }
+.js .hero-media { animation-delay: 0.46s; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
-}
-
-/* Light parallax on the screenshots, switched on from JS for wide screens only.
-   The image is scaled up a touch first so shifting it never uncovers an edge. */
-.frame[data-parallax] img {
-  transform: translate3d(0, var(--shift, 0px), 0) scale(1.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1209,7 +1364,7 @@ textarea {
 
   .js [data-reveal],
   .js .hero-copy,
-  .js .hero-index {
+  .js .hero-media {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -1217,10 +1372,10 @@ textarea {
   .js .hero-title .line > span {
     transform: none;
   }
+}
 
-  .frame[data-parallax] img {
-    transform: none !important;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
 }
 
 /* -- 15b. Certifications ------------------------------------------------- */
@@ -1461,12 +1616,40 @@ textarea {
   /* reset the desktop column placements so nothing creates a phantom column */
   .hero-title,
   .hero-copy,
-  .hero-index {
+  .hero-media {
     grid-column: 1;
   }
 
-  .hero-index {
-    max-width: 520px;
+  .hero-media {
+    max-width: 460px;
+  }
+
+  .console {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "shelf" "deck" "info";
+  }
+
+  .cart-info {
+    padding-top: 0;
+  }
+
+  /* one swipeable row instead of eight squeezed columns */
+  .shelf {
+    display: flex;
+    gap: 12px;
+    padding: 14px 4px 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .shelf li {
+    flex: 0 0 96px;
+    scroll-snap-align: start;
+  }
+
+  .cart-name {
+    font-size: 0.7rem;
   }
 
   .section-head {
@@ -1514,18 +1697,8 @@ textarea {
     order: 3;
   }
 
-  .project-split-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* on one column the screenshot always comes first, whatever the desktop order */
-  .project-flip .project-col {
-    order: 0;
-  }
-
-  .project-split-grid .frame {
-    order: -1;
   }
 
   .contact-direct {
@@ -1543,21 +1716,6 @@ textarea {
 }
 
 @media (max-width: 700px) {
-  .build-link {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 8px 18px;
-    align-items: start;
-  }
-
-  .build-link img {
-    grid-row: span 2;
-    margin-top: 4px;
-  }
-
-  .build-tech {
-    grid-column: 2;
-  }
-
   .about-facts > div,
   .spec > div,
   .toolkit > div {
@@ -1574,18 +1732,5 @@ textarea {
 
   .project-head {
     gap: 14px;
-  }
-
-  .build-link {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .build-link img {
-    grid-row: auto;
-    margin-bottom: 6px;
-  }
-
-  .build-tech {
-    grid-column: 1;
   }
 }

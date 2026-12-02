@@ -6,3 +6,6 @@ Thumbs.db
 
 # Nothing is built, so there are no dependencies to ignore.
 node_modules/
+
+# Raw media library, 5+ GB; only optimized picks get copied into the site.
+Eddy/

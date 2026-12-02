@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eddy Ramos | Media Reel</title>
+  <meta name="description" content="Film, motion, graphic design and photography by Eddy Ramos, Digital Media graduate. Scroll to play the reel.">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Eddy Ramos | Media Reel">
+  <meta property="og:description" content="Film, motion, graphic design and photography. Scroll to play the reel.">
+  <meta property="og:url" content="https://eddy-dev.netlify.app/media/">
+  <meta property="og:image" content="https://eddy-dev.netlify.app/media/assets/img/og-media.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://eddy-dev.netlify.app/media/">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="media.css">
+  <script src="media.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#timeline">Skip to the timeline</a>
+
+  <noscript>
+    <p class="noscript">
+      This reel runs on JavaScript. The films are still here:
+      <a href="assets/video/deadly-silence.mp4">Deadly Silence</a> and
+      <a href="assets/video/missing-note.mp4">The Missing Note</a>.
+      Or see my <a href="../web/">web portfolio</a>.
+    </p>
+  </noscript>
+
+  <main class="reel" id="reel">
+    <div class="stage">
+
+      <header class="bar">
+        <a class="brand" href="../">Eddy Ramos <span class="brand-sub">Media reel</span></a>
+        <output class="tc" id="tc" aria-label="Timecode">00:00:00:00</output>
+        <nav class="bar-nav" aria-label="Site">
+          <a href="../web/">Web portfolio</a>
+          <a class="bar-mail" href="mailto:eddyalejramos@gmail.com">Email</a>
+        </nav>
+      </header>
+
+      <section class="monitor" aria-label="Program monitor">
+        <div class="screen">
+          <div class="frame" id="frame">
+
+            <div class="layer layer-slate on" data-layer="intro">
+              <div class="slate">
+                <div class="slate-copy">
+                  <p class="slate-kicker">Media reel</p>
+                  <h1 class="slate-name">Eddy<br>Ramos</h1>
+                  <p class="slate-sub">Film, motion, graphic design and photography.</p>
+                  <p class="slate-hint">Scroll to play <span class="slate-key">or press Space</span></p>
+                </div>
+                <div class="leader" aria-hidden="true">
+                  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg>
+                  <span class="leader-num" id="leader-num">3</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="layer layer-slate" data-layer="outro">
+              <div class="slate slate-end">
+                <div class="slate-copy">
+                  <p class="slate-kicker">End of reel</p>
+                  <h2 class="slate-name">Thanks for<br>watching.</h2>
+                  <p class="slate-sub">Digital Media, Greenville University, class of 2026.</p>
+                  <div class="slate-actions">
+                    <a class="btn btn-solid" href="mailto:eddyalejramos@gmail.com">Email me</a>
+                    <a class="btn" href="../web/">See my web portfolio</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="layer layer-img" data-layer="img">
+              <img id="mon-img" alt="" decoding="async">
+            </div>
+
+            <div class="layer layer-video" data-layer="video">
+              <video id="mon-vid" muted loop playsinline preload="metadata"></video>
+            </div>
+
+            <div class="layer layer-compare" data-layer="compare">
+              <div class="compare" id="compare">
+                <img src="assets/img/then-and-now-before.webp" alt="Original black and white photo: a man in a hat and sunglasses speaks at a podium, with an older man in a dark coat standing at the left." loading="lazy" decoding="async">
+                <img class="compare-after" src="assets/img/then-and-now-after.webp" alt="The edit: the man at the left is replaced by a young man in glasses and a dark hoodie, matched to the photo's grain and light." loading="lazy" decoding="async">
+                <span class="compare-line" aria-hidden="true"></span>
+                <span class="compare-tag compare-tag-edit" aria-hidden="true">Edit</span>
+                <span class="compare-tag compare-tag-orig" aria-hidden="true">Original</span>
+              </div>
+            </div>
+
+            <div class="layer layer-card" data-layer="card">
+              <div class="card3d" id="card3d">
+                <img class="card-face" src="assets/img/2fit-card-front.webp" alt="2FIT business card, front: the blue 2FIT logo on black, crossed by white and grey stripes." loading="lazy" decoding="async">
+                <img class="card-face card-back" src="assets/img/2fit-card-back.webp" alt="2FIT business card, back: name, title and contact details beside four round blue icons." loading="lazy" decoding="async">
+              </div>
+            </div>
+
+            <p class="mon-tag" id="mon-tag" aria-hidden="true"></p>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="tbtn" type="button" id="prev" aria-label="Previous clip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+          </button>
+          <button class="tbtn tbtn-play" type="button" id="play" aria-label="Play the reel" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>
+          </button>
+          <button class="tbtn" type="button" id="next" aria-label="Next clip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+          </button>
+          <span class="transport-total" id="total"></span>
+          <button class="watch" type="button" id="watch" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="watch-label">Watch with sound</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="inspector" id="inspector" aria-label="Clip details">
+        <p class="insp-lane" id="insp-lane">Inspector</p>
+        <h2 class="insp-title" id="insp-title">Ready</h2>
+        <dl class="insp-props" id="insp-props"></dl>
+        <p class="insp-text" id="insp-text">Thirteen pieces on four tracks: film, motion, design and photo. Scroll and the playhead moves through them, or pick any clip on the timeline.</p>
+        <ol class="insp-stages" id="insp-stages" aria-label="Steps in this piece"></ol>
+        <p class="insp-keys">
+          <kbd>Space</kbd> play or pause<br>
+          <kbd>&larr;</kbd><kbd>&rarr;</kbd> previous or next clip
+        </p>
+      </aside>
+
+      <section class="timeline" id="timeline" aria-label="Timeline" tabindex="-1">
+        <div class="heads" aria-hidden="true">
+          <span class="head" style="--c: var(--film)"><b>V1</b> Film</span>
+          <span class="head" style="--c: var(--motion)"><b>V2</b> Motion</span>
+          <span class="head" style="--c: var(--design)"><b>V3</b> Design</span>
+          <span class="head" style="--c: var(--photo)"><b>V4</b> Photo</span>
+        </div>
+        <div class="tracks" id="tracks">
+          <div class="strip" id="strip">
+            <div class="ruler" id="ruler" aria-hidden="true"></div>
+            <div class="lane" data-lane="film"></div>
+            <div class="lane" data-lane="motion"></div>
+            <div class="lane" data-lane="design"></div>
+            <div class="lane" data-lane="photo"></div>
+          </div>
+          <span class="playhead" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <p class="visually-hidden" id="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <dialog class="player" id="player" aria-labelledby="player-title">
+    <div class="player-head">
+      <p class="player-title" id="player-title"></p>
+      <button class="tbtn" type="button" id="player-close" aria-label="Close the player">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <video id="player-vid" controls playsinline preload="none"></video>
+  </dialog>
+</body>
+</html>

@@ -193,67 +193,92 @@
     revealTargets.forEach(function (target) { revealObserver.observe(target); });
   }
 
-  /* -- 5. Parallax on the project screenshots ---------------------------- */
-  /* Desktop only, transform only, and only while the frame is on screen. */
+  /* -- 5. Cartridge console ---------------------------------------------- */
+  /* The chosen cartridge flies into the monitor's slot, the screen boots in the
+     site's colours, then its recording plays. Without JS every project is listed. */
 
-  var wideScreen = window.matchMedia('(min-width: 961px)');
-  var parallaxFrames = [];
+  var consoleEl = document.getElementById('console');
 
-  function shiftFrames() {
-    parallaxFrames.forEach(function (frame) {
-      var box = frame.getBoundingClientRect();
-      var middle = box.top + box.height / 2;
-      var fromCentre = (middle - window.innerHeight / 2) / window.innerHeight;
-      frame.style.setProperty('--shift', (fromCentre * 10).toFixed(1) + 'px');
-    });
-  }
+  if (consoleEl) {
+    var carts = Array.prototype.slice.call(consoleEl.querySelectorAll('.shelf .cart'));
+    var docked = document.getElementById('docked');
+    var screenVideo = document.getElementById('monitor-video');
+    var onScreen = false;
 
-  var parallaxTicking = false;
+    if (reducedMotion.matches) screenVideo.controls = true;
 
-  function requestShift() {
-    if (parallaxTicking || !parallaxFrames.length) return;
-    parallaxTicking = true;
-    window.requestAnimationFrame(function () {
-      shiftFrames();
-      parallaxTicking = false;
-    });
-  }
+    var playScreen = function () {
+      if (!onScreen || reducedMotion.matches) return;
+      var attempt = screenVideo.play();
+      if (attempt) attempt.catch(function () {});
+    };
 
-  function setUpParallax() {
-    var frames = document.querySelectorAll('.section-work .frame');
+    var insert = function (cart, animate) {
+      var name = cart.getAttribute('aria-label');
+      var id = cart.getAttribute('data-cart');
+      var from = cart.getBoundingClientRect();
 
-    if (!wideScreen.matches || reducedMotion.matches || !('IntersectionObserver' in window)) {
-      frames.forEach(function (frame) {
-        frame.removeAttribute('data-parallax');
-        frame.style.removeProperty('--shift');
+      carts.forEach(function (other) {
+        var isIt = other === cart;
+        other.setAttribute('aria-pressed', isIt ? 'true' : 'false');
+        document.getElementById(other.getAttribute('aria-controls')).hidden = !isIt;
       });
-      parallaxFrames = [];
-      return;
+
+      var copy = document.createElement('div');
+      copy.className = 'cart';
+      copy.style.cssText = cart.style.cssText;
+      copy.innerHTML = cart.innerHTML;
+      docked.replaceChildren(copy);
+
+      consoleEl.style.setProperty('--cart', cart.style.getPropertyValue('--cart'));
+      consoleEl.style.setProperty('--cart-ink', cart.style.getPropertyValue('--cart-ink'));
+      document.getElementById('boot-name').textContent = name;
+      document.getElementById('monitor-url').textContent = cart.getAttribute('data-url');
+      screenVideo.poster = '../images/carts/' + id + '.webp';
+      screenVideo.src = '../images/carts/' + id + '.mp4';
+      screenVideo.setAttribute('aria-label', 'Recording of ' + name + ' in use');
+
+      if (!animate || reducedMotion.matches) {
+        playScreen();
+        return;
+      }
+
+      // fly from the shelf, lift over the slot, then drop in
+      var to = copy.getBoundingClientRect();
+      copy.animate([
+        { transform: 'translate(' + (from.left - to.left) + 'px, ' + (from.top - to.top) + 'px) scale(' + from.width / to.width + ')' },
+        { transform: 'translate(0, -55%) rotate(5deg)', offset: 0.62 },
+        { transform: 'none' }
+      ], { duration: 720, easing: 'cubic-bezier(0.3, 0.7, 0.2, 1)' });
+
+      consoleEl.classList.remove('is-booting');
+      void consoleEl.offsetWidth; // restart the boot animation
+      consoleEl.classList.add('is-booting');
+
+      var article = document.getElementById(cart.getAttribute('aria-controls'));
+      article.classList.remove('is-entering');
+      void article.offsetWidth;
+      article.classList.add('is-entering');
+
+      window.setTimeout(playScreen, 650);
+    };
+
+    carts.forEach(function (cart) {
+      cart.addEventListener('click', function () {
+        if (cart.getAttribute('aria-pressed') !== 'true') insert(cart, true);
+      });
+    });
+
+    // only spend CPU on the recording while the monitor is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) playScreen(); else screenVideo.pause();
+      }).observe(screenVideo);
     }
 
-    frames.forEach(function (frame) { frame.setAttribute('data-parallax', ''); });
-
-    var visibilityObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var index = parallaxFrames.indexOf(entry.target);
-
-        if (entry.isIntersecting && index === -1) {
-          parallaxFrames.push(entry.target);
-        } else if (!entry.isIntersecting && index > -1) {
-          parallaxFrames.splice(index, 1);
-        }
-      });
-
-      requestShift();
-    }, { rootMargin: '15% 0px' });
-
-    frames.forEach(function (frame) { visibilityObserver.observe(frame); });
+    insert(carts[0], false);
   }
-
-  setUpParallax();
-  window.addEventListener('scroll', requestShift, { passive: true });
-  wideScreen.addEventListener('change', setUpParallax);
-  reducedMotion.addEventListener('change', setUpParallax);
 
   /* -- 6. Contact form --------------------------------------------------- */
   /* Sent with fetch to Formspree; without JS the form action still submits. */
