@@ -104,6 +104,95 @@
     });
   }
 
+  /* -- 2b. Hero builder ---------------------------------------------------- */
+  /* On a first visit the hero is raw HTML (classes set in <head>). Each click
+     removes one raw-* class; scrolling past the hero finishes it for you. */
+
+  var builder = document.getElementById('builder');
+
+  if (builder) {
+    var layers = ['layout', 'type', 'color', 'images', 'motion'];
+    var stepItems = builder.querySelectorAll('.builder-steps li');
+    var buildBtn = document.getElementById('builder-click');
+    var skipBtn = document.getElementById('builder-skip');
+    var buildNote = document.getElementById('builder-note');
+    var buildLive = document.getElementById('builder-live');
+    var built = root.classList.contains('raw-layout') ? 0 : layers.length;
+    var audio = null;
+
+    // A short tick made on the spot, so there is no sound file to load.
+    var tick = function () {
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        var now = audio.currentTime;
+        var osc = audio.createOscillator();
+        var gain = audio.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1600, now);
+        osc.frequency.exponentialRampToValueAtTime(380, now + 0.03);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (error) {
+        // No Web Audio: the click still builds, just silently.
+      }
+    };
+
+    var renderBuilder = function () {
+      var finished = built === layers.length;
+      for (var i = 0; i < stepItems.length; i++) stepItems[i].classList.toggle('is-done', i < built);
+      builder.classList.toggle('is-done', finished);
+      buildBtn.hidden = finished;
+      if (!finished) buildBtn.textContent = 'Click to add ' + layers[built];
+      skipBtn.textContent = finished ? 'Rebuild' : 'Skip';
+      buildNote.textContent = finished ? 'Built in five clicks.' : 'This part of the page isn\'t built yet.';
+    };
+
+    var buildTo = function (count) {
+      for (var i = built; i < count; i++) root.classList.remove('raw-' + layers[i]);
+      built = count;
+      if (built === layers.length) {
+        try { localStorage.setItem('built', '1'); } catch (error) { /* stays built for this visit */ }
+      }
+      renderBuilder();
+    };
+
+    buildBtn.addEventListener('click', function () {
+      tick();
+      buildTo(built + 1);
+      buildLive.textContent = layers[built - 1].charAt(0).toUpperCase() + layers[built - 1].slice(1) + ' added.' +
+        (built === layers.length ? ' The page is built.' : '');
+      if (built === layers.length) skipBtn.focus(); // the click button is gone now
+    });
+
+    skipBtn.addEventListener('click', function () {
+      if (built < layers.length) {
+        buildTo(layers.length);
+        buildLive.textContent = 'The page is built.';
+        skipBtn.focus();
+        return;
+      }
+      // Rebuild: back to raw HTML so the steps can be clicked again.
+      layers.forEach(function (layer) { root.classList.add('raw-' + layer); });
+      built = 0;
+      renderBuilder();
+      buildBtn.focus();
+      buildLive.textContent = 'Back to raw HTML.';
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting && built < layers.length) buildTo(layers.length);
+      }).observe(document.getElementById('top'));
+    }
+
+    renderBuilder();
+    builder.hidden = false;
+  }
+
   /* -- 3. Scroll driven UI ----------------------------------------------- */
   /* One rAF throttled listener for the progress rule, back to top and nav. */
 

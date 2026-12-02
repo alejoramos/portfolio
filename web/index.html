@@ -43,6 +43,11 @@
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
       document.documentElement.classList.add('js');
+
+      // First visit: the hero starts unbuilt (see section 2b in main.js).
+      var built = null;
+      try { built = localStorage.getItem('built'); } catch (e) { built = '1'; }
+      if (!built) document.documentElement.classList.add('raw-layout', 'raw-type', 'raw-color', 'raw-images', 'raw-motion');
     })();
   </script>
 </head>
@@ -102,7 +107,7 @@
         <a href="#toolkit">Toolkit</a>
         <a href="#certs">Certifications</a>
         <a href="#contact">Contact</a>
-        <a href="../media/">Media reel</a>
+        <a href="../media/">Media work</a>
         <a class="nav-resume" href="../eddy-ramos-resume.pdf" target="_blank" rel="noopener noreferrer">
           Resume
           <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
@@ -133,7 +138,7 @@
       <a href="#toolkit">Toolkit</a>
       <a href="#certs">Certifications</a>
       <a href="#contact">Contact</a>
-      <a href="../media/">Media reel</a>
+      <a href="../media/">Media work</a>
       <a href="../eddy-ramos-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
     </nav>
   </div>
@@ -141,11 +146,27 @@
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top">
+      <!-- The hero starts as raw HTML and each click adds one layer back.
+           Without JavaScript it is simply finished. -->
+      <div class="shell builder" id="builder" hidden>
+        <p class="builder-note" id="builder-note">This part of the page isn't built yet.</p>
+        <ol class="builder-steps" aria-label="Build steps">
+          <li>Layout</li>
+          <li>Type</li>
+          <li>Color</li>
+          <li>Images</li>
+          <li>Motion</li>
+        </ol>
+        <button class="builder-click" id="builder-click" type="button">Click to build</button>
+        <button class="builder-skip" id="builder-skip" type="button">Skip</button>
+        <p class="sr-only" id="builder-live" aria-live="polite"></p>
+      </div>
+
       <div class="shell hero-grid">
         <h1 class="hero-title">
-          <span class="line"><span>I turn ideas into</span></span>
-          <span class="line"><span>websites people</span></span>
-          <span class="line"><span><em>actually use</em>.</span></span>
+          <span class="line"><span>I make things</span></span>
+          <span class="line"><span><em>click.</em></span></span>
+          <span class="line"><span>Literally.</span></span>
         </h1>
 
         <div class="hero-copy">
@@ -170,10 +191,27 @@
         <a class="hero-media" href="../media/">
           <img src="../media/assets/img/thumb/deadly-silence-poster.webp" alt="" width="360" height="200" loading="lazy" decoding="async">
           <span class="hero-media-text">
-            Film, motion and design work lives in a separate portfolio.
-            <strong>Watch the media reel <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></strong>
+            Films, animation, design and photography live in a separate portfolio.
+            <strong>See the media work <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></strong>
           </span>
         </a>
+
+        <!-- three of the builds as browser windows, and a cursor that keeps clicking -->
+        <div class="hero-visual" aria-hidden="true">
+          <figure class="window window-back">
+            <span class="window-bar">rollinglawns.farm</span>
+            <img src="../images/carts/rollinglawns.webp" alt="" width="960" height="600" decoding="async">
+          </figure>
+          <figure class="window window-mid">
+            <span class="window-bar">eddy-dev.netlify.app/grouchys</span>
+            <img src="../images/carts/grouchys.webp" alt="" width="960" height="600" decoding="async">
+          </figure>
+          <figure class="window window-front">
+            <span class="window-bar">eddy-dev.netlify.app/store</span>
+            <img src="../images/carts/kineta.webp" alt="" width="960" height="600" decoding="async">
+          </figure>
+          <svg class="hero-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
+        </div>
       </div>
     </section>
 
@@ -783,7 +821,7 @@
         <a href="#toolkit">Toolkit</a>
         <a href="#certs">Certifications</a>
         <a href="#contact">Contact</a>
-        <a href="../media/">Media reel</a>
+        <a href="../media/">Media work</a>
         <a href="https://github.com/alejoramos" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/eddy-alejandro-ramos-94610815a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="../eddy-ramos-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>

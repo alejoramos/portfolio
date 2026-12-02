@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eddy Ramos | Media Reel</title>
-  <meta name="description" content="Film, motion, graphic design and photography by Eddy Ramos, Digital Media graduate. Scroll to play the reel.">
+  <title>Eddy Ramos | Media</title>
+  <meta name="description" content="Short films, animation, graphic design and photography by Eddy Ramos, Digital Media graduate.">
   <meta name="theme-color" content="#0a0a0c">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Eddy Ramos | Media Reel">
-  <meta property="og:description" content="Film, motion, graphic design and photography. Scroll to play the reel.">
+  <meta property="og:title" content="Eddy Ramos | Media">
+  <meta property="og:description" content="Short films, animation, graphic design and photography.">
   <meta property="og:url" content="https://eddy-dev.netlify.app/media/">
   <meta property="og:image" content="https://eddy-dev.netlify.app/media/assets/img/og-media.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,153 +22,301 @@
   <script src="media.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#timeline">Skip to the timeline</a>
+  <a class="skip-link" href="#films">Skip to the work</a>
 
-  <noscript>
-    <p class="noscript">
-      This reel runs on JavaScript. The films are still here:
-      <a href="assets/video/deadly-silence.mp4">Deadly Silence</a> and
-      <a href="assets/video/missing-note.mp4">The Missing Note</a>.
-      Or see my <a href="../web/">web portfolio</a>.
-    </p>
-  </noscript>
+  <header class="top">
+    <a class="brand" href="../">Eddy Ramos</a>
+    <nav class="topics" id="topics" aria-label="Topics">
+      <a href="#films">Films</a>
+      <a href="#animation">Animation</a>
+      <a href="#design">Design</a>
+      <a href="#photography">Photography</a>
+      <a href="#sketchbook">Sketchbook</a>
+    </nav>
+    <a class="top-web" href="../web/">Web portfolio</a>
+  </header>
 
-  <main class="reel" id="reel">
-    <div class="stage">
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero-video" id="hero-video" src="assets/video/montage.mp4" poster="assets/img/montage-poster.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="hero-copy wrap">
+        <h1 class="hero-title" id="hero-title">Eddy<br>Ramos</h1>
+        <p class="hero-text">Short films, animation, graphic design and photography. Digital Media, Greenville University, class of 2026.</p>
+      </div>
+    </section>
 
-      <header class="bar">
-        <a class="brand" href="../">Eddy Ramos <span class="brand-sub">Media reel</span></a>
-        <output class="tc" id="tc" aria-label="Timecode">00:00:00:00</output>
-        <nav class="bar-nav" aria-label="Site">
-          <a href="../web/">Web portfolio</a>
-          <a class="bar-mail" href="mailto:eddyalejramos@gmail.com">Email</a>
-        </nav>
-      </header>
+    <!-- Films -->
+    <section class="sec" id="films" aria-labelledby="films-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="films-title">Films</h2>
+          <p class="sec-count">2 short films</p>
+          <p class="sec-text">Both play here in full, with sound.</p>
+        </div>
 
-      <section class="monitor" aria-label="Program monitor">
-        <div class="screen">
-          <div class="frame" id="frame">
-
-            <div class="layer layer-slate on" data-layer="intro">
-              <div class="slate">
-                <div class="slate-copy">
-                  <p class="slate-kicker">Media reel</p>
-                  <h1 class="slate-name">Eddy<br>Ramos</h1>
-                  <p class="slate-sub">Film, motion, graphic design and photography.</p>
-                  <p class="slate-hint">Scroll to play <span class="slate-key">or press Space</span></p>
-                </div>
-                <div class="leader" aria-hidden="true">
-                  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg>
-                  <span class="leader-num" id="leader-num">3</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="layer layer-slate" data-layer="outro">
-              <div class="slate slate-end">
-                <div class="slate-copy">
-                  <p class="slate-kicker">End of reel</p>
-                  <h2 class="slate-name">Thanks for<br>watching.</h2>
-                  <p class="slate-sub">Digital Media, Greenville University, class of 2026.</p>
-                  <div class="slate-actions">
-                    <a class="btn btn-solid" href="mailto:eddyalejramos@gmail.com">Email me</a>
-                    <a class="btn" href="../web/">See my web portfolio</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="layer layer-img" data-layer="img">
-              <img id="mon-img" alt="" decoding="async">
-            </div>
-
-            <div class="layer layer-video" data-layer="video">
-              <video id="mon-vid" muted loop playsinline preload="metadata"></video>
-            </div>
-
-            <div class="layer layer-compare" data-layer="compare">
-              <div class="compare" id="compare">
-                <img src="assets/img/then-and-now-before.webp" alt="Original black and white photo: a man in a hat and sunglasses speaks at a podium, with an older man in a dark coat standing at the left." loading="lazy" decoding="async">
-                <img class="compare-after" src="assets/img/then-and-now-after.webp" alt="The edit: the man at the left is replaced by a young man in glasses and a dark hoodie, matched to the photo's grain and light." loading="lazy" decoding="async">
-                <span class="compare-line" aria-hidden="true"></span>
-                <span class="compare-tag compare-tag-edit" aria-hidden="true">Edit</span>
-                <span class="compare-tag compare-tag-orig" aria-hidden="true">Original</span>
-              </div>
-            </div>
-
-            <div class="layer layer-card" data-layer="card">
-              <div class="card3d" id="card3d">
-                <img class="card-face" src="assets/img/2fit-card-front.webp" alt="2FIT business card, front: the blue 2FIT logo on black, crossed by white and grey stripes." loading="lazy" decoding="async">
-                <img class="card-face card-back" src="assets/img/2fit-card-back.webp" alt="2FIT business card, back: name, title and contact details beside four round blue icons." loading="lazy" decoding="async">
-              </div>
-            </div>
-
-            <p class="mon-tag" id="mon-tag" aria-hidden="true"></p>
+        <article class="film">
+          <a class="film-screen" href="assets/video/deadly-silence.mp4" data-view="video" data-title="Deadly Silence" aria-label="Play Deadly Silence, 3 minutes 14 seconds, with sound">
+            <video data-loop data-src="assets/video/deadly-silence-loop.mp4" poster="assets/img/deadly-silence-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
+          </a>
+          <div class="film-info">
+            <h3 class="film-title">Deadly Silence</h3>
+            <p class="meta">Short film <span>3:14</span> <span>Sound</span></p>
+            <p class="film-text">My final film project.</p>
+            <a class="btn btn-red" href="assets/video/deadly-silence.mp4" data-view="video" data-title="Deadly Silence">Play the film</a>
           </div>
-        </div>
+        </article>
 
-        <div class="transport">
-          <button class="tbtn" type="button" id="prev" aria-label="Previous clip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
-          </button>
-          <button class="tbtn tbtn-play" type="button" id="play" aria-label="Play the reel" aria-pressed="false">
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>
-          </button>
-          <button class="tbtn" type="button" id="next" aria-label="Next clip">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
-          </button>
-          <span class="transport-total" id="total"></span>
-          <button class="watch" type="button" id="watch" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span id="watch-label">Watch with sound</span>
-          </button>
-        </div>
-      </section>
-
-      <aside class="inspector" id="inspector" aria-label="Clip details">
-        <p class="insp-lane" id="insp-lane">Inspector</p>
-        <h2 class="insp-title" id="insp-title">Ready</h2>
-        <dl class="insp-props" id="insp-props"></dl>
-        <p class="insp-text" id="insp-text">Thirteen pieces on four tracks: film, motion, design and photo. Scroll and the playhead moves through them, or pick any clip on the timeline.</p>
-        <ol class="insp-stages" id="insp-stages" aria-label="Steps in this piece"></ol>
-        <p class="insp-keys">
-          <kbd>Space</kbd> play or pause<br>
-          <kbd>&larr;</kbd><kbd>&rarr;</kbd> previous or next clip
-        </p>
-      </aside>
-
-      <section class="timeline" id="timeline" aria-label="Timeline" tabindex="-1">
-        <div class="heads" aria-hidden="true">
-          <span class="head" style="--c: var(--film)"><b>V1</b> Film</span>
-          <span class="head" style="--c: var(--motion)"><b>V2</b> Motion</span>
-          <span class="head" style="--c: var(--design)"><b>V3</b> Design</span>
-          <span class="head" style="--c: var(--photo)"><b>V4</b> Photo</span>
-        </div>
-        <div class="tracks" id="tracks">
-          <div class="strip" id="strip">
-            <div class="ruler" id="ruler" aria-hidden="true"></div>
-            <div class="lane" data-lane="film"></div>
-            <div class="lane" data-lane="motion"></div>
-            <div class="lane" data-lane="design"></div>
-            <div class="lane" data-lane="photo"></div>
+        <article class="film film-flip">
+          <a class="film-screen" href="assets/video/missing-note.mp4" data-view="video" data-title="The Missing Note" aria-label="Play The Missing Note, 2 minutes 20 seconds, with sound">
+            <video data-loop data-src="assets/video/missing-note-loop.mp4" poster="assets/img/missing-note-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
+          </a>
+          <div class="film-info">
+            <h3 class="film-title">The Missing Note</h3>
+            <p class="meta">Short film <span>2:20</span> <span>Sound</span></p>
+            <p class="film-text">My first short film.</p>
+            <a class="btn btn-red" href="assets/video/missing-note.mp4" data-view="video" data-title="The Missing Note">Play the film</a>
           </div>
-          <span class="playhead" aria-hidden="true"></span>
-        </div>
-      </section>
+        </article>
+      </div>
+    </section>
 
-      <p class="visually-hidden" id="status" aria-live="polite"></p>
-    </div>
+    <!-- Animation -->
+    <section class="sec" id="animation" aria-labelledby="animation-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="animation-title">Animation</h2>
+          <p class="sec-count">4 pieces</p>
+          <p class="sec-text">Motion graphics and animated ads. They loop here without sound; open one to watch it larger, with sound where it has it.</p>
+        </div>
+
+        <div class="row">
+          <figure class="piece" style="--ar: 1.778">
+            <a class="tile" href="assets/video/heartless.mp4" data-view="video" data-title="Heartless" aria-label="Play Heartless with sound">
+              <video data-loop data-src="assets/video/heartless.mp4" poster="assets/img/heartless-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
+            </a>
+            <figcaption><b>Heartless</b> <span class="meta">Animation <span>0:55</span> <span>Sound</span></span>
+              Animated type and simple shapes, timed to the audio.</figcaption>
+          </figure>
+          <figure class="piece piece-tall" style="--ar: 0.5625">
+            <a class="tile" href="assets/video/soccer-futbol.mp4" data-view="video" data-title="Soccer Futbol" aria-label="Play the Soccer Futbol ad with sound">
+              <video data-loop data-src="assets/video/soccer-futbol.mp4" poster="assets/img/soccer-futbol-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
+            </a>
+            <figcaption><b>Soccer Futbol</b> <span class="meta">Vertical ad <span>0:36</span> <span>Sound</span></span>
+              Made to be watched on a phone.</figcaption>
+          </figure>
+        </div>
+
+        <div class="row">
+          <figure class="piece" style="--ar: 1.778">
+            <a class="tile" href="assets/video/nike.mp4" data-view="video" data-title="Nike Type Spot" aria-label="Play the Nike type spot">
+              <video data-loop data-src="assets/video/nike.mp4" poster="assets/img/nike-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
+            </a>
+            <figcaption><b>Nike Type Spot</b> <span class="meta">Kinetic type <span>0:15</span></span>
+              A 15 second spot for a Nike sale, made only from type and the swoosh.</figcaption>
+          </figure>
+          <figure class="piece" style="--ar: 1.778">
+            <a class="tile" href="assets/video/sweet-treats.mp4" data-view="video" data-title="Sweet Treats" aria-label="Play the Sweet Treats ad">
+              <video data-loop data-src="assets/video/sweet-treats.mp4" poster="assets/img/sweet-treats-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
+            </a>
+            <figcaption><b>Sweet Treats</b> <span class="meta">Animated ad <span>0:20</span></span>
+              A short ad for a cupcake shop.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design -->
+    <section class="sec" id="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="design-title">Design</h2>
+          <p class="sec-count">5 pieces</p>
+          <p class="sec-text">Posters, branding and a photo composite. The sketches behind them are in the <a href="#sketchbook">sketchbook</a>.</p>
+        </div>
+
+        <div class="row">
+          <figure class="piece" style="--ar: 0.675">
+            <a class="tile tile-img" href="assets/img/old-friends-final.webp" data-view="image" data-title="Old Friends" data-group="design">
+              <img src="assets/img/old-friends-final.webp" width="1080" height="1600" alt="Finished Old Friends poster in orange and red, the three characters in flat color." loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>Old Friends</b> <span class="meta">Movie poster</span></figcaption>
+          </figure>
+          <figure class="piece" style="--ar: 0.714">
+            <a class="tile tile-img" href="assets/img/the-comeback.webp" data-view="image" data-title="The Comeback" data-group="design">
+              <img src="assets/img/the-comeback.webp" width="1143" height="1600" alt="The Comeback poster: the title repeated three times above three armed silhouettes on white." loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>The Comeback</b> <span class="meta">Movie poster</span></figcaption>
+          </figure>
+          <figure class="piece" style="--ar: 0.818">
+            <div class="compare" id="compare" style="--w: 0.5">
+              <img src="assets/img/then-and-now-before.webp" width="1309" height="1600" alt="Original black and white photo: a man in a hat and sunglasses speaks at a podium, with an older man in a dark coat standing at the left." loading="lazy" decoding="async">
+              <img class="compare-after" src="assets/img/then-and-now-after.webp" width="1309" height="1600" alt="The edit: the man at the left is replaced by a young man in glasses and a dark hoodie, matched to the photo's grain and light." loading="lazy" decoding="async">
+              <span class="compare-line" aria-hidden="true"></span>
+              <span class="compare-tag compare-tag-edit" aria-hidden="true">Edit</span>
+              <span class="compare-tag compare-tag-orig" aria-hidden="true">Original</span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Then and Now: slide to show more of the edit or the original">
+            </div>
+            <figcaption><b>Then and Now</b> <span class="meta">Photo composite <span>Photoshop</span></span>
+              Drag across the photo to compare the original with the edit.</figcaption>
+          </figure>
+        </div>
+
+        <div class="row">
+          <figure class="piece piece-2fit" style="--ar: 2.667">
+            <div class="brand-pair">
+              <a class="tile tile-img" href="assets/img/2fit-logo.webp" data-view="image" data-title="2FIT logo" data-group="design" style="--ar: 1">
+                <img src="assets/img/2fit-logo.webp" width="1080" height="1080" alt="2FIT logo: white italic letters on a blue oval." loading="lazy" decoding="async">
+              </a>
+              <div class="card" id="card" style="--ar: 1.667">
+                <div class="card-inner">
+                  <img class="card-face" src="assets/img/2fit-card-front.webp" width="1125" height="675" alt="2FIT business card, front: the blue 2FIT logo on black, crossed by white and grey stripes." loading="lazy" decoding="async">
+                  <img class="card-face card-back" src="assets/img/2fit-card-back.webp" width="1125" height="675" alt="2FIT business card, back: name, title and contact details beside four round blue icons." loading="lazy" decoding="async">
+                </div>
+                <button class="card-turn" type="button" id="card-turn" aria-pressed="false">Turn the card over</button>
+              </div>
+            </div>
+            <figcaption><b>2FIT</b> <span class="meta">Logo and business card</span></figcaption>
+          </figure>
+          <figure class="piece" style="--ar: 1">
+            <a class="tile tile-img tile-light" href="assets/img/soccer-futbol-logo.webp" data-view="image" data-title="Soccer Futbol logo" data-group="design">
+              <img src="assets/img/soccer-futbol-logo.webp" width="500" height="500" alt="Soccer Futbol logo: an orange badge with a ball, ringed by the words Soccer Futbol, the only way to go." loading="lazy" decoding="async">
+            </a>
+            <figcaption><b>Soccer Futbol</b> <span class="meta">Logo</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography -->
+    <section class="sec" id="photography" aria-labelledby="photography-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="photography-title">Photography</h2>
+          <p class="sec-count">2 series</p>
+          <p class="sec-text">Public sculpture after dark, and a Sukkot celebration.</p>
+        </div>
+
+        <div class="series">
+          <div class="series-head">
+            <h3>Sculpture Walk</h3>
+            <p>A photo walk around public sculptures and buildings, mostly shot after dark.</p>
+          </div>
+          <ul class="strip">
+            <li><a class="tile tile-img" href="assets/img/sculpture-1.webp" data-view="image" data-title="Sculpture Walk" data-group="sculpture"><img src="assets/img/sculpture-1.webp" width="1200" height="1600" alt="Brick chapel wall with a large cross above a row of stone benches, at dusk." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sculpture-2.webp" data-view="image" data-title="Sculpture Walk" data-group="sculpture"><img src="assets/img/sculpture-2.webp" width="1200" height="1600" alt="Bronze figures bent over a book, lit by a street lamp at night." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sculpture-3.webp" data-view="image" data-title="Sculpture Walk" data-group="sculpture"><img src="assets/img/sculpture-3.webp" width="1200" height="1600" alt="Dark bronze figure on a white plinth beside a stairwell." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sculpture-4.webp" data-view="image" data-title="Sculpture Walk" data-group="sculpture"><img src="assets/img/sculpture-4.webp" width="1200" height="1600" alt="Tennis court fence at night under bright floodlights." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sculpture-5.webp" data-view="image" data-title="Sculpture Walk" data-group="sculpture"><img src="assets/img/sculpture-5.webp" width="1200" height="1600" alt="Looking straight up through brick arches into a lit tower at night." loading="lazy" decoding="async"></a></li>
+          </ul>
+        </div>
+
+        <div class="series">
+          <div class="series-head">
+            <h3>Sukkot</h3>
+            <p>Photos from a Sukkot celebration, from setting up to the group shot.</p>
+          </div>
+          <ul class="grid-2">
+            <li><a class="tile tile-img" href="assets/img/sukkot-1.webp" data-view="image" data-title="Sukkot" data-group="sukkot"><img src="assets/img/sukkot-1.webp" width="1600" height="1067" alt="People decorating a wooden sukkah on a lawn on a sunny afternoon." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sukkot-3.webp" data-view="image" data-title="Sukkot" data-group="sukkot"><img src="assets/img/sukkot-3.webp" width="1600" height="1067" alt="A Happy Sukkot banner hanging inside the sukkah, with people gathered below." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sukkot-4.webp" data-view="image" data-title="Sukkot" data-group="sukkot"><img src="assets/img/sukkot-4.webp" width="1600" height="1067" alt="People hanging paper decorations from the roof of the sukkah." loading="lazy" decoding="async"></a></li>
+            <li><a class="tile tile-img" href="assets/img/sukkot-2.webp" data-view="image" data-title="Sukkot" data-group="sukkot"><img src="assets/img/sukkot-2.webp" width="1600" height="1067" alt="Group photo of about a dozen people in front of the sukkah." loading="lazy" decoding="async"></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sketchbook: process work, kept apart from the finished pieces -->
+    <section class="sec sec-paper" id="sketchbook" aria-labelledby="sketchbook-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="sketchbook-title">Sketchbook</h2>
+          <p class="sec-count">Process</p>
+          <p class="sec-text">Where the finished pieces started: references, sketches, line work and storyboards.</p>
+        </div>
+
+        <div class="sketch">
+          <div class="series-head">
+            <h3>Old Friends</h3>
+            <p>From a photo collage to the <a href="#design">finished poster</a>.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <a class="tile tile-img" href="assets/img/old-friends-reference.webp" data-view="image" data-title="Old Friends: reference" data-group="sketch"><img src="assets/img/old-friends-reference.webp" width="1080" height="1600" alt="Photo collage used as reference: three movie characters in front of an explosion, under the Old Friends title." loading="lazy" decoding="async"></a>
+              <span class="step">1 Reference</span>
+            </li>
+            <li>
+              <a class="tile tile-img" href="assets/img/old-friends-sketch.webp" data-view="image" data-title="Old Friends: sketch" data-group="sketch"><img src="assets/img/old-friends-sketch.webp" width="1080" height="1600" alt="Loose sketch tracing the three characters and the title." loading="lazy" decoding="async"></a>
+              <span class="step">2 Sketch</span>
+            </li>
+            <li>
+              <a class="tile tile-img" href="assets/img/old-friends-line.webp" data-view="image" data-title="Old Friends: line work" data-group="sketch"><img src="assets/img/old-friends-line.webp" width="1080" height="1600" alt="Clean line art of the poster with heavier outer strokes." loading="lazy" decoding="async"></a>
+              <span class="step">3 Line work</span>
+            </li>
+          </ol>
+          <figure class="wide">
+            <a class="tile tile-img" href="assets/img/old-friends-colorways.webp" data-view="image" data-title="Old Friends: colorways" data-group="sketch"><img src="assets/img/old-friends-colorways.webp" width="2400" height="711" alt="The finished poster repeated in five color schemes: red, green, blue, yellow and purple." loading="lazy" decoding="async"></a>
+            <figcaption><span class="step">4 Colorways</span> Five color schemes tried on the finished poster.</figcaption>
+          </figure>
+        </div>
+
+        <div class="row">
+          <figure class="piece" style="--ar: 1.6">
+            <a class="tile tile-img" href="assets/img/2fit-sketches.webp" data-view="image" data-title="2FIT: logo sketches" data-group="sketch"><img src="assets/img/2fit-sketches.webp" width="800" height="500" alt="Page of pencil sketches exploring 2FIT logo ideas." loading="lazy" decoding="async"></a>
+            <figcaption><b>2FIT</b> Pencil sketches for the logo.</figcaption>
+          </figure>
+          <figure class="piece" style="--ar: 1.414">
+            <a class="tile tile-img" href="assets/img/heartless-storyboard.webp" data-view="image" data-title="Heartless: storyboard" data-group="sketch"><img src="assets/img/heartless-storyboard.webp" width="700" height="495" alt="Nine panel storyboard for Heartless, each panel a line of text or a simple drawing." loading="lazy" decoding="async"></a>
+            <figcaption><b>Heartless</b> The nine panel storyboard for the animation.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <dialog class="player" id="player" aria-labelledby="player-title">
-    <div class="player-head">
-      <p class="player-title" id="player-title"></p>
-      <button class="tbtn" type="button" id="player-close" aria-label="Close the player">
+  <footer class="end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 class="end-title" id="end-title">Thanks for<br>watching.</h2>
+      <div class="end-actions">
+        <a class="btn btn-light" href="mailto:eddyalejramos@gmail.com">Email me</a>
+        <a class="btn" href="../web/">See my web portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thin scroll timeline: where you are on the page, click to jump. The topic nav above is the keyboard route. -->
+  <div class="scrub" id="scrub" aria-hidden="true">
+    <span data-for="films"></span>
+    <span data-for="animation"></span>
+    <span data-for="design"></span>
+    <span data-for="photography"></span>
+    <span data-for="sketchbook"></span>
+    <i class="scrub-head"></i>
+  </div>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <p class="viewer-title" id="viewer-title"></p>
+      <span class="viewer-count" id="viewer-count"></span>
+      <button class="icon-btn" type="button" id="viewer-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="viewer-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="viewer-close" aria-label="Close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <video id="player-vid" controls playsinline preload="none"></video>
+    <div class="viewer-body">
+      <img id="viewer-img" alt="" hidden>
+      <video id="viewer-vid" controls playsinline preload="none" hidden></video>
+    </div>
   </dialog>
 </body>
 </html>
