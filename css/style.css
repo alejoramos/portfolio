@@ -17,6 +17,9 @@
   --accent-wash: rgba(0, 114, 200, 0.09);
   --on-accent: #ffffff;
   --shadow-frame: 0 24px 50px -30px rgba(22, 22, 26, 0.4);
+  /* the second cursor, its notes and the measurements */
+  --mate: #c2410c;
+  --swatch-2: #0f7a55;
 
   --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", sans-serif;
@@ -40,6 +43,8 @@
   --accent-wash: rgba(58, 169, 240, 0.14);
   --on-accent: #0b1a25;
   --shadow-frame: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
+  --mate: #ff8a5c;
+  --swatch-2: #45d39c;
 }
 
 /* -- 2. Base ------------------------------------------------------------- */
@@ -414,6 +419,7 @@ a {
 /* -- 6. Hero ------------------------------------------------------------- */
 
 .hero {
+  position: relative;
   padding-block: clamp(20px, 3vw, 36px) clamp(64px, 9vw, 120px);
   overflow-x: clip;
 }
@@ -451,7 +457,12 @@ a {
 .hero-title em {
   font-style: normal;
   color: var(--accent-ink);
+  transition: color 0.35s ease;
 }
+
+/* the second cursor recolours the word now and then */
+.hero-title em[data-swatch="1"] { color: var(--mate); }
+.hero-title em[data-swatch="2"] { color: var(--swatch-2); }
 
 .lede {
   max-width: 54ch;
@@ -570,144 +581,218 @@ a {
   to { translate: 0 -10px; }
 }
 
-/* a cursor that keeps clicking the front window, with a ring on each click */
-.hero-cursor {
+/* -- 6c. Design canvas: rulers, selection, notes, a second cursor ---------- */
+/* Everything here is drawn or placed by section 2b in main.js and hidden from
+   screen readers; the notes are real <details> so they work by keyboard. */
+
+.section-about,
+.section-toolkit {
+  position: relative;
+}
+
+/* Rulers only where there is a mouse and room for them. */
+.ruler {
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  html { scroll-padding-top: 112px; }
+
+  .ruler { display: block; }
+
+  .ruler-x {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 20px;
+  }
+
+  .ruler-y {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 45;
+    width: 20px;
+    height: 100vh;
+  }
+}
+
+/* the selection box, with its four handles and a size tag */
+.select {
   position: absolute;
-  left: 60%;
-  top: 66%;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+}
+
+.select.is-ready {
+  transition: translate 0.18s ease, width 0.18s ease, height 0.18s ease;
+}
+
+.select i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--accent);
+  background: var(--paper-raised);
+}
+
+.select i:nth-child(1) { top: -5px; left: -5px; }
+.select i:nth-child(2) { top: -5px; right: -5px; }
+.select i:nth-child(3) { bottom: -5px; left: -5px; }
+.select i:nth-child(4) { bottom: -5px; right: -5px; }
+
+.select span {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 11px/1.5 var(--font-mono);
+  white-space: nowrap;
+}
+
+/* spacing measured on the live layout */
+.redline {
+  position: absolute;
   z-index: 2;
-  width: 34px;
-  height: 34px;
-  fill: var(--ink);
+  pointer-events: none;
+  color: var(--mate);
+}
+
+.redline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0 solid currentColor;
+}
+
+.redline-x::before { top: 50%; bottom: auto; border-top-width: 1px; }
+.redline-y::before { left: 50%; right: auto; border-left-width: 1px; }
+
+/* the end caps */
+.redline-x { height: 9px; border-inline: 1px solid currentColor; }
+.redline-y { width: 9px; border-block: 1px solid currentColor; }
+
+.redline span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--mate);
+  color: var(--paper);
+  font: 600 11px/1.5 var(--font-mono);
+}
+
+.redline-y span { left: calc(50% + 8px); translate: 0 -50%; }
+
+/* comment pins */
+.pin {
+  display: none;
+}
+
+.js .pin {
+  display: block;
+  position: absolute;
+  z-index: 25;
+}
+
+.pin summary {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--paper);
+  border-radius: 50% 50% 50% 4px;
+  background: var(--mate);
+  color: var(--paper);
+  font: 700 13px var(--font-body);
+  list-style: none;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+  transition: scale 0.2s ease;
+}
+
+.pin summary::-webkit-details-marker { display: none; }
+.pin summary:hover { scale: 1.1; }
+.pin summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.pin-note {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(250px, 78vw);
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-frame);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.pin-left .pin-note { right: auto; left: 0; }
+
+.pin-note b {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-display);
+}
+
+/* the second cursor, Eddy, who keeps editing the hero */
+.mate {
+  display: none;
+}
+
+.js .mate {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 22;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.mate svg {
+  width: 24px;
+  height: 24px;
+  margin: -3px 0 0 -5px;
+  fill: var(--mate);
   stroke: var(--paper);
   stroke-width: 1.4;
   stroke-linejoin: round;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
-  animation: cursor 3.2s cubic-bezier(0.5, 0, 0.3, 1) infinite;
 }
 
-.hero-visual::after {
-  content: "";
-  position: absolute;
-  left: calc(60% - 14px);
-  top: calc(66% - 14px);
-  z-index: 1;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  opacity: 0;
-  animation: ring 3.2s ease-out infinite;
-}
-
-@keyframes cursor {
-  0%   { translate: 70px 60px; }
-  45%  { translate: 0 0; scale: 1; }
-  52%  { scale: 0.82; }
-  60%  { scale: 1; }
-  80%  { translate: 0 0; }
-  100% { translate: 70px 60px; }
-}
-
-@keyframes ring {
-  0%, 50% { opacity: 0; scale: 0.4; }
-  55%     { opacity: 1; }
-  80%     { opacity: 0; scale: 1.6; }
-  100%    { opacity: 0; }
-}
-
-/* -- 6c. The builder bar above the hero ------------------------------------ */
-
-.builder {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  padding: 10px 10px 10px 18px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  background: var(--paper-raised);
-  color: var(--ink);
-  font-size: 0.92rem;
-  box-shadow: var(--shadow-frame);
-}
-
-.builder[hidden] { display: none; }
-
-.builder-note { color: var(--ink-muted); }
-
-.builder-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.builder-steps li {
-  padding: 3px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  counter-increment: step;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.builder-steps li::before { content: counter(step) " "; opacity: 0.6; }
-
-.builder-steps li.is-done {
-  border-color: var(--ink);
-  background: var(--ink);
+.mate span {
+  margin: 15px 0 0 -7px;
+  padding: 1px 8px;
+  border-radius: 3px 10px 10px;
+  background: var(--mate);
   color: var(--paper);
+  font: 600 12px/1.6 var(--font-body);
 }
 
-.builder-steps li.is-done::before { content: "\2713  "; opacity: 1; }
-
-.builder-click {
-  position: relative;
-  margin-left: auto;
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 600 0.95rem var(--font-body);
-  cursor: pointer;
-}
-
-.builder-click::after {
-  content: "";
+.mate-ring {
   position: absolute;
-  inset: -4px;
-  border: 2px solid var(--accent);
-  border-radius: inherit;
-  animation: pulse 1.6s ease-out infinite;
+  z-index: 21;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 2px solid var(--mate);
+  border-radius: 50%;
   pointer-events: none;
 }
-
-@keyframes pulse {
-  from { opacity: 0.8; scale: 1; }
-  to   { opacity: 0; scale: 1.18; }
-}
-
-.builder-click[hidden] { display: none; }
-
-.builder-skip {
-  padding: 8px 6px;
-  border: 0;
-  background: none;
-  color: var(--ink-muted);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.builder.is-done .builder-skip { margin-left: auto; }
 
 /* -- 7. Section scaffolding ---------------------------------------------- */
 
@@ -1925,64 +2010,4 @@ textarea {
   .project-head {
     gap: 14px;
   }
-}
-
-/* -- 16. The unbuilt hero -------------------------------------------------- */
-/* First visit only: the script in <head> adds these classes and each click in
-   the builder removes one, until the hero matches the rest of the page. */
-
-.raw-layout .hero-grid { display: block; }
-.raw-layout .hero-grid > * + * { margin-top: 1em; }
-.raw-layout .hero-title .line { display: inline; overflow: visible; }
-.raw-layout .hero-title .line > span { display: inline; }
-.raw-layout .hero-actions { display: block; margin-top: 1em; }
-.raw-layout .hero-actions > * + * { margin-left: 0.6em; }
-.raw-layout .hero-media { display: block; max-width: none; }
-.raw-layout .hero-media-text strong { display: inline; }
-
-.raw-type .hero-grid,
-.raw-type .hero-grid * {
-  font-family: "Times New Roman", Times, serif;
-  letter-spacing: normal;
-}
-.raw-type .hero-title { font-size: 2em; line-height: 1.15; }
-.raw-type .hero-grid :is(.lede, .lede-secondary, .btn, .hero-media-text, .hero-media-text strong) {
-  font-size: 1rem;
-  line-height: 1.3;
-}
-
-.raw-color .hero { background: #fff; }
-.raw-color .hero-grid,
-.raw-color .hero-grid * { color: #000; }
-.raw-color .hero-grid a,
-.raw-color .hero-grid a * { color: #0000ee; }
-.raw-color .hero-grid a { text-decoration: underline; }
-.raw-color .hero-grid .btn,
-.raw-color .hero-media {
-  display: inline;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  transform: none;
-}
-
-.raw-images .hero-visual,
-.raw-images .hero-media img { display: none; }
-.raw-images .hero-media { grid-template-columns: minmax(0, 1fr); }
-
-.raw-motion .hero-grid *,
-.raw-motion .hero-grid *::before,
-.raw-motion .hero-grid *::after {
-  animation: none !important;
-  transition: none !important;
-}
-.raw-motion .hero-copy,
-.raw-motion .hero-media { opacity: 1; }
-.raw-motion .hero-title .line > span { transform: none; }
-
-@media (max-width: 560px) {
-  .builder.is-done .builder-steps { display: none; }
 }

@@ -104,93 +104,357 @@
     });
   }
 
-  /* -- 2b. Hero builder ---------------------------------------------------- */
-  /* On a first visit the hero is raw HTML (classes set in <head>). Each click
-     removes one raw-* class; scrolling past the hero finishes it for you. */
+  /* -- 2b. Design canvas ---------------------------------------------------- */
+  /* The page reads like an open design file: rulers that follow the mouse, a
+     selection box with the real size of what you point at, spacing measured on
+     the live layout, comment pins, and a second cursor that edits the hero. */
 
-  var builder = document.getElementById('builder');
+  var hero = document.getElementById('top');
+  var masthead = document.getElementById('masthead');
+  var mouseMQ = window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine)');
 
-  if (builder) {
-    var layers = ['layout', 'type', 'color', 'images', 'motion'];
-    var stepItems = builder.querySelectorAll('.builder-steps li');
-    var buildBtn = document.getElementById('builder-click');
-    var skipBtn = document.getElementById('builder-skip');
-    var buildNote = document.getElementById('builder-note');
-    var buildLive = document.getElementById('builder-live');
-    var built = root.classList.contains('raw-layout') ? 0 : layers.length;
-    var audio = null;
+  // position of el inside host, ignoring transforms (the reveal animation moves things)
+  function offsetIn(el, host) {
+    var x = 0;
+    var y = 0;
+    while (el && el !== host) {
+      x += el.offsetLeft;
+      y += el.offsetTop;
+      el = el.offsetParent;
+    }
+    return { x: x, y: y };
+  }
 
-    // A short tick made on the spot, so there is no sound file to load.
-    var tick = function () {
-      try {
-        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-        var now = audio.currentTime;
-        var osc = audio.createOscillator();
-        var gain = audio.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(1600, now);
-        osc.frequency.exponentialRampToValueAtTime(380, now + 0.03);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-        osc.connect(gain);
-        gain.connect(audio.destination);
-        osc.start(now);
-        osc.stop(now + 0.06);
-      } catch (error) {
-        // No Web Audio: the click still builds, just silently.
+  // Selection box
+  var selectBox = document.createElement('div');
+  selectBox.className = 'select';
+  selectBox.setAttribute('aria-hidden', 'true');
+  selectBox.innerHTML = '<i></i><i></i><i></i><i></i><span></span>';
+  document.body.appendChild(selectBox);
+
+  var selectable = '.hero-title, .lede, .lede-secondary, .hero-actions .btn, .hero-media, .window, ' +
+    '.section-title, .section-note, .about-body > p, .about-facts > div, .about-portrait img, .toolkit > div, .cert, .contact-direct';
+  var selected = hero ? hero.querySelector('.hero-title') : null;
+  var rulerQueued = false;
+
+  function placeSelection() {
+    if (!selected) return;
+    var r = selected.getBoundingClientRect();
+    selectBox.style.translate = (r.left + window.scrollX) + 'px ' + (r.top + window.scrollY) + 'px';
+    selectBox.style.width = r.width + 'px';
+    selectBox.style.height = r.height + 'px';
+    selectBox.lastChild.textContent = Math.round(r.width) + ' × ' + Math.round(r.height);
+  }
+
+  document.addEventListener('pointerover', function (event) {
+    if (!mouseMQ.matches || !event.target.closest) return;
+    var target = event.target.closest(selectable);
+    if (!target || target === selected) return;
+    selected = target;
+    placeSelection();
+    requestRulers();
+  });
+
+  // Rulers: drawn on two canvases, zero at the left edge of the content column
+  var rulerX = document.createElement('canvas');
+  var rulerY = document.createElement('canvas');
+  rulerX.className = 'ruler ruler-x';
+  rulerY.className = 'ruler ruler-y';
+  rulerX.setAttribute('aria-hidden', 'true');
+  rulerY.setAttribute('aria-hidden', 'true');
+  if (masthead) masthead.appendChild(rulerX);
+  document.body.appendChild(rulerY);
+
+  var pointer = null;
+  var column = document.querySelector('.hero .shell') || document.body;
+
+  function drawRuler(canvas, horizontal, origin, band, mark, colors) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = canvas.clientWidth;
+    var h = canvas.clientHeight;
+    var length = horizontal ? w : h;
+    var depth = horizontal ? h : w;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    function label(text, at, color) {
+      ctx.fillStyle = color;
+      ctx.save();
+      if (horizontal) {
+        ctx.translate(at + 3, 8);
+      } else {
+        ctx.translate(8, at - 3);
+        ctx.rotate(-Math.PI / 2);
       }
-    };
-
-    var renderBuilder = function () {
-      var finished = built === layers.length;
-      for (var i = 0; i < stepItems.length; i++) stepItems[i].classList.toggle('is-done', i < built);
-      builder.classList.toggle('is-done', finished);
-      buildBtn.hidden = finished;
-      if (!finished) buildBtn.textContent = 'Click to add ' + layers[built];
-      skipBtn.textContent = finished ? 'Rebuild' : 'Skip';
-      buildNote.textContent = finished ? 'Built in five clicks.' : 'This part of the page isn\'t built yet.';
-    };
-
-    var buildTo = function (count) {
-      for (var i = built; i < count; i++) root.classList.remove('raw-' + layers[i]);
-      built = count;
-      if (built === layers.length) {
-        try { localStorage.setItem('built', '1'); } catch (error) { /* stays built for this visit */ }
-      }
-      renderBuilder();
-    };
-
-    buildBtn.addEventListener('click', function () {
-      tick();
-      buildTo(built + 1);
-      buildLive.textContent = layers[built - 1].charAt(0).toUpperCase() + layers[built - 1].slice(1) + ' added.' +
-        (built === layers.length ? ' The page is built.' : '');
-      if (built === layers.length) skipBtn.focus(); // the click button is gone now
-    });
-
-    skipBtn.addEventListener('click', function () {
-      if (built < layers.length) {
-        buildTo(layers.length);
-        buildLive.textContent = 'The page is built.';
-        skipBtn.focus();
-        return;
-      }
-      // Rebuild: back to raw HTML so the steps can be clicked again.
-      layers.forEach(function (layer) { root.classList.add('raw-' + layer); });
-      built = 0;
-      renderBuilder();
-      buildBtn.focus();
-      buildLive.textContent = 'Back to raw HTML.';
-    });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting && built < layers.length) buildTo(layers.length);
-      }).observe(document.getElementById('top'));
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
     }
 
-    renderBuilder();
-    builder.hidden = false;
+    function line(at, size, color) {
+      ctx.fillStyle = color;
+      if (horizontal) ctx.fillRect(Math.round(at), depth - size, 1, size);
+      else ctx.fillRect(depth - size, Math.round(at), size, 1);
+    }
+
+    ctx.font = '9px ui-monospace, Consolas, monospace';
+    ctx.textBaseline = 'middle';
+
+    if (band) {
+      ctx.fillStyle = colors.wash;
+      if (horizontal) ctx.fillRect(band[0], 0, band[1] - band[0], depth);
+      else ctx.fillRect(0, band[0], depth, band[1] - band[0]);
+    }
+
+    for (var v = Math.floor(-origin / 10) * 10; origin + v <= length; v += 10) {
+      var at = origin + v;
+      if (v % 100 === 0) {
+        line(at, depth, colors.tick);
+        label(String(v), at, colors.text);
+      } else {
+        line(at, v % 50 === 0 ? 7 : 4, colors.tick);
+      }
+    }
+
+    if (band) {
+      line(band[0], depth, colors.accent);
+      line(band[1], depth, colors.accent);
+    }
+
+    if (mark !== null) {
+      line(mark, depth, colors.accent);
+      label(String(Math.round(mark - origin)), mark, colors.accent);
+    }
+
+    // the edge next to the page
+    ctx.fillStyle = colors.tick;
+    if (horizontal) ctx.fillRect(0, depth - 1, length, 1);
+    else ctx.fillRect(depth - 1, 0, 1, length);
+  }
+
+  function drawRulers() {
+    rulerQueued = false;
+    if (!mouseMQ.matches) return;
+
+    var style = getComputedStyle(root);
+    var colors = {
+      bg: style.getPropertyValue('--paper-raised'),
+      tick: style.getPropertyValue('--rule'),
+      text: style.getPropertyValue('--ink-muted'),
+      accent: style.getPropertyValue('--accent'),
+      wash: style.getPropertyValue('--accent-wash')
+    };
+    var originX = column.getBoundingClientRect().left + parseFloat(getComputedStyle(column).paddingLeft);
+    var rect = selected ? selected.getBoundingClientRect() : null;
+
+    drawRuler(rulerX, true, originX, rect && [rect.left, rect.right], pointer ? pointer.x : null, colors);
+    drawRuler(rulerY, false, -window.scrollY, rect && [rect.top, rect.bottom], pointer ? pointer.y : null, colors);
+
+    // a blank corner where the two rulers meet
+    var ctx = rulerX.getContext('2d');
+    ctx.fillStyle = colors.bg;
+    ctx.fillRect(0, 0, 20, 20);
+    ctx.fillStyle = colors.tick;
+    ctx.fillRect(19, 0, 1, 20);
+  }
+
+  function requestRulers() {
+    if (rulerQueued) return;
+    rulerQueued = true;
+    window.requestAnimationFrame(drawRulers);
+  }
+
+  document.addEventListener('pointermove', function (event) {
+    if (event.pointerType !== 'mouse') return;
+    pointer = { x: event.clientX, y: event.clientY };
+    requestRulers();
+  }, { passive: true });
+  root.addEventListener('pointerleave', function () {
+    pointer = null;
+    requestRulers();
+  });
+  window.addEventListener('scroll', requestRulers, { passive: true });
+  new MutationObserver(requestRulers).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // Measurements and comment pins, placed on the live layout
+  var measures = [
+    // the gap between the About heading and the text below it
+    { host: '.section-about', a: '.section-head', b: '.about-grid', axis: 'y' },
+    // the width of the label column in the toolkit
+    { host: '.section-toolkit', a: '.toolkit dt', axis: 'x' }
+  ];
+
+  measures.forEach(function (m) {
+    m.host = document.querySelector(m.host);
+    if (!m.host) return;
+    m.a = m.host.querySelector(m.a);
+    m.b = m.b ? m.host.querySelector(m.b) : null;
+    m.el = document.createElement('div');
+    m.el.className = 'redline redline-' + m.axis;
+    m.el.setAttribute('aria-hidden', 'true');
+    m.el.innerHTML = '<span></span>';
+    m.host.appendChild(m.el);
+  });
+
+  var pins = Array.prototype.slice.call(document.querySelectorAll('.pin[data-at]'));
+
+  function placeMarks() {
+    measures.forEach(function (m) {
+      if (!m.el || !m.a) return;
+      var a = offsetIn(m.a, m.host);
+      var size;
+      if (m.axis === 'y') {
+        var b = offsetIn(m.b, m.host);
+        size = b.y - (a.y + m.a.offsetHeight);
+        m.el.style.left = (a.x - 4) + 'px';
+        m.el.style.top = (a.y + m.a.offsetHeight) + 'px';
+        m.el.style.height = size + 'px';
+      } else {
+        size = m.a.offsetWidth;
+        m.el.style.left = a.x + 'px';
+        m.el.style.top = (a.y - 14) + 'px';
+        m.el.style.width = size + 'px';
+      }
+      m.el.firstChild.textContent = Math.round(size);
+    });
+
+    pins.forEach(function (pin) {
+      var at = pin.getAttribute('data-at').split('|');
+      var target = pin.closest('section').querySelector(at[0]);
+      if (!target || !pin.offsetParent) return;
+      var p = offsetIn(target, pin.offsetParent);
+      pin.style.left = (p.x + target.offsetWidth * at[1] + Number(at[3])) + 'px';
+      pin.style.top = (p.y + target.offsetHeight * at[2] + Number(at[4])) + 'px';
+    });
+  }
+
+  // one note open at a time, and a click elsewhere closes it
+  pins.forEach(function (pin) {
+    pin.addEventListener('toggle', function () {
+      if (!pin.open) return;
+      pins.forEach(function (other) { if (other !== pin) other.open = false; });
+    });
+  });
+  document.addEventListener('click', function (event) {
+    pins.forEach(function (pin) { if (pin.open && !pin.contains(event.target)) pin.open = false; });
+  });
+
+  function layoutCanvas() {
+    placeSelection();
+    placeMarks();
+    requestRulers();
+  }
+
+  window.addEventListener('resize', layoutCanvas);
+  if (mouseMQ.addEventListener) mouseMQ.addEventListener('change', layoutCanvas);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutCanvas);
+  window.addEventListener('load', layoutCanvas);
+  layoutCanvas();
+  // only animate the box once it has its first position, or it slides in from the corner
+  window.requestAnimationFrame(function () { selectBox.classList.add('is-ready'); });
+
+  // The second cursor: Eddy recolours "click.", drags a window, then wanders off
+  var mate = document.getElementById('mate');
+  var word = hero ? hero.querySelector('.hero-title em') : null;
+  var frontWindow = hero ? hero.querySelector('.window-front') : null;
+  var workButton = hero ? hero.querySelector('.hero-actions .btn') : null;
+
+  if (mate && word && frontWindow && workButton) {
+    var matePos = { x: 0, y: 0 };
+    var heroInView = true;
+    var dragged = false;
+    var swatch = 0;
+
+    var pointAt = function (el, fx, fy) {
+      var h = hero.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      return { x: r.left - h.left + r.width * fx, y: r.top - h.top + r.height * fy };
+    };
+
+    var setMate = function (p) {
+      matePos = p;
+      mate.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px)';
+    };
+
+    var wait = function (ms) {
+      return new Promise(function (resolve) { window.setTimeout(resolve, ms); });
+    };
+
+    var glide = function (p, ms) {
+      var from = 'translate(' + matePos.x + 'px, ' + matePos.y + 'px)';
+      var to = 'translate(' + p.x + 'px, ' + p.y + 'px)';
+      setMate(p);
+      return mate.animate([{ transform: from }, { transform: to }], {
+        duration: ms,
+        easing: 'cubic-bezier(0.45, 0, 0.25, 1)'
+      }).finished;
+    };
+
+    var press = function () {
+      var ring = document.createElement('span');
+      ring.className = 'mate-ring';
+      ring.style.left = matePos.x + 'px';
+      ring.style.top = matePos.y + 'px';
+      hero.appendChild(ring);
+      ring.animate([{ opacity: 1, scale: 0.4 }, { opacity: 0, scale: 1.5 }], { duration: 600, easing: 'ease-out' })
+        .finished.then(function () { ring.remove(); });
+      return mate.firstElementChild.animate([{ scale: 1 }, { scale: 0.8 }, { scale: 1 }], { duration: 260 }).finished;
+    };
+
+    var steps = [
+      function () { return glide(pointAt(word, 0.78, 0.62), 1300); },
+      function () {
+        swatch = (swatch + 1) % 3;
+        word.setAttribute('data-swatch', String(swatch));
+        return press().then(function () { return wait(900); });
+      },
+      function () { return glide(pointAt(frontWindow, 0.42, 0.04), 1100); },
+      function () {
+        // drag the window by its title bar, then let go
+        var start = dragged ? [-34, -20] : [0, 0];
+        var end = dragged ? [0, 0] : [-34, -20];
+        dragged = !dragged;
+        frontWindow.animate([
+          { transform: 'translate(' + start[0] + 'px, ' + start[1] + 'px)' },
+          { transform: 'translate(' + end[0] + 'px, ' + end[1] + 'px)' }
+        ], { duration: 900, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' });
+        return glide({ x: matePos.x + end[0] - start[0], y: matePos.y + end[1] - start[1] }, 900)
+          .then(function () { return wait(700); });
+      },
+      function () { return glide(pointAt(workButton, 0.7, 0.6), 1200).then(function () { return wait(1100); }); },
+      function () {
+        var h = hero.getBoundingClientRect();
+        return glide({ x: h.width * 0.62, y: h.height * 0.92 }, 1400).then(function () { return wait(1600); });
+      }
+    ];
+
+    var run = function (i) {
+      if (!heroInView || document.hidden) {
+        wait(500).then(function () { run(i); });
+        return;
+      }
+      steps[i % steps.length]().then(function () { run(i + 1); }, function () { run(i + 1); });
+    };
+
+    if (reducedMotion.matches || !mate.animate) {
+      // no motion: Eddy just stays parked next to the word
+      var park = function () { setMate(pointAt(word, 0.82, 0.7)); };
+      park();
+      window.addEventListener('resize', park);
+      window.addEventListener('load', park);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(park);
+    } else {
+      setMate(pointAt(frontWindow, 0.9, 0.9));
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          heroInView = entries[0].isIntersecting;
+        }).observe(hero);
+      }
+      wait(1200).then(function () { run(0); });
+    }
   }
 
   /* -- 3. Scroll driven UI ----------------------------------------------- */

@@ -461,7 +461,7 @@ figcaption .meta::after { content: "\A"; white-space: pre; }
 }
 .card-turn:hover { background: var(--text); color: var(--bg); }
 
-/* -- Photography ------------------------------------------------------------------ */
+/* -- Series (sketchbook groups) ---------------------------------------------------- */
 
 .series + .series { margin-top: clamp(56px, 7vw, 96px); }
 
@@ -479,9 +479,6 @@ figcaption .meta::after { content: "\A"; white-space: pre; }
   text-transform: uppercase;
 }
 .series-head p { color: var(--muted); }
-
-.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); --ar: 0.75; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); --ar: 1.5; }
 
 /* -- Sketchbook: paper instead of the dark screen ------------------------------------ */
 
@@ -666,20 +663,6 @@ figcaption .step { display: inline; margin-right: 10px; }
   .piece, .brand-pair > * { flex: none; width: 100%; }
   .piece-tall { width: min(100%, 300px); }
   .brand-pair > .tile { width: min(100%, 240px); }
-
-  /* the sculpture series becomes a strip you swipe sideways */
-  .strip {
-    display: flex;
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--gutter);
-    scrollbar-width: none;
-  }
-  .strip li { flex: 0 0 72%; scroll-snap-align: start; }
-
-  .grid-2 { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

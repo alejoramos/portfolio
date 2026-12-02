@@ -98,7 +98,7 @@
 
   // -- Scroll timeline and the active topic -------------------------------------
 
-  const secs = ['films', 'animation', 'design', 'photography', 'sketchbook'].map($);
+  const secs = ['films', 'animation', 'design', 'sketchbook'].map($);
   const segs = [...document.querySelectorAll('.scrub span')];
   const links = [...document.querySelectorAll('.topics a')];
   const topics = $('topics');

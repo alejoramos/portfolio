@@ -43,11 +43,6 @@
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
       document.documentElement.classList.add('js');
-
-      // First visit: the hero starts unbuilt (see section 2b in main.js).
-      var built = null;
-      try { built = localStorage.getItem('built'); } catch (e) { built = '1'; }
-      if (!built) document.documentElement.classList.add('raw-layout', 'raw-type', 'raw-color', 'raw-images', 'raw-motion');
     })();
   </script>
 </head>
@@ -146,22 +141,8 @@
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top">
-      <!-- The hero starts as raw HTML and each click adds one layer back.
-           Without JavaScript it is simply finished. -->
-      <div class="shell builder" id="builder" hidden>
-        <p class="builder-note" id="builder-note">This part of the page isn't built yet.</p>
-        <ol class="builder-steps" aria-label="Build steps">
-          <li>Layout</li>
-          <li>Type</li>
-          <li>Color</li>
-          <li>Images</li>
-          <li>Motion</li>
-        </ol>
-        <button class="builder-click" id="builder-click" type="button">Click to build</button>
-        <button class="builder-skip" id="builder-skip" type="button">Skip</button>
-        <p class="sr-only" id="builder-live" aria-live="polite"></p>
-      </div>
-
+      <!-- The page reads like an open design file: rulers, a selection box
+           (section 2b in main.js), notes, and a second cursor that edits the hero. -->
       <div class="shell hero-grid">
         <h1 class="hero-title">
           <span class="line"><span>I make things</span></span>
@@ -188,10 +169,15 @@
           </div>
         </div>
 
+        <details class="pin" data-at=".lede|1|0|-60|-30">
+          <summary aria-label="Design note"><span aria-hidden="true">E</span></summary>
+          <p class="pin-note"><b>Eddy</b> Lines stop at about 54 characters, so the text is easy to read.</p>
+        </details>
+
         <a class="hero-media" href="../media/">
           <img src="../media/assets/img/thumb/deadly-silence-poster.webp" alt="" width="360" height="200" loading="lazy" decoding="async">
           <span class="hero-media-text">
-            Films, animation, design and photography live in a separate portfolio.
+            Films, animation and design live in a separate portfolio.
             <strong>See the media work <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></strong>
           </span>
         </a>
@@ -210,8 +196,12 @@
             <span class="window-bar">eddy-dev.netlify.app/store</span>
             <img src="../images/carts/kineta.webp" alt="" width="960" height="600" decoding="async">
           </figure>
-          <svg class="hero-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
         </div>
+      </div>
+
+      <div class="mate" id="mate" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
+        <span>Eddy</span>
       </div>
     </section>
 
@@ -525,6 +515,11 @@
             <img src="../images/profile-web.jpg" alt="Eddy Ramos, smiling, wearing glasses and a navy jacket over a light blue shirt." width="640" height="640" loading="lazy" decoding="async">
           </figure>
         </div>
+
+        <details class="pin pin-left" data-at=".about-portrait|0.12|0.12|0|0">
+          <summary aria-label="Design note"><span aria-hidden="true">E</span></summary>
+          <p class="pin-note"><b>Eddy</b> On a phone this column stacks: the text first, then the photo, then the facts.</p>
+        </details>
       </div>
     </section>
 
@@ -585,6 +580,11 @@
           </div>
           <!-- Add a "Learning" row here when there are things you are working through. -->
         </dl>
+
+        <details class="pin" data-at=".toolkit > div|1|0|-30|17">
+          <summary aria-label="Design note"><span aria-hidden="true">E</span></summary>
+          <p class="pin-note"><b>Eddy</b> Every label sits in one fixed column, so all the lists start on the same line.</p>
+        </details>
       </div>
     </section>
 
