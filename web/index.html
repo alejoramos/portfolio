@@ -69,9 +69,6 @@
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>
     </symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 20.5l1.6-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
-    </symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
       <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.75-1.95C21.5 8.75 23 11 23 14.4V21h-4v-5.9c0-1.4-.03-3.2-2-3.2s-2.3 1.53-2.3 3.1V21h-4V9Z"/>
     </symbol>
@@ -141,8 +138,6 @@
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top">
-      <!-- The page reads like an open design file: rulers, a selection box
-           (section 2b in main.js), notes, and a second cursor that edits the hero. -->
       <div class="shell hero-grid">
         <h1 class="hero-title">
           <span class="line"><span>I make things</span></span>
@@ -152,8 +147,7 @@
 
         <div class="hero-copy">
           <p class="lede">
-            I'm Eddy Ramos, a front-end developer. I build responsive sites and front-end apps,
-            from plain HTML and CSS through to React and TypeScript.
+            I'm Eddy Ramos. I design websites, and then I build them myself.
           </p>
 
           <p class="lede-secondary">
@@ -169,11 +163,6 @@
           </div>
         </div>
 
-        <details class="pin" data-at=".lede|1|0|-60|-30">
-          <summary aria-label="Design note"><span aria-hidden="true">E</span></summary>
-          <p class="pin-note"><b>Eddy</b> Lines stop at about 54 characters, so the text is easy to read.</p>
-        </details>
-
         <a class="hero-media" href="../media/">
           <img src="../media/assets/img/thumb/deadly-silence-poster.webp" alt="" width="360" height="200" loading="lazy" decoding="async">
           <span class="hero-media-text">
@@ -182,26 +171,13 @@
           </span>
         </a>
 
-        <!-- three of the builds as browser windows, and a cursor that keeps clicking -->
+        <!-- the client site, playing (main.js 2b starts it while it is on screen) -->
         <div class="hero-visual" aria-hidden="true">
-          <figure class="window window-back">
+          <figure class="window">
             <span class="window-bar">rollinglawns.farm</span>
-            <img src="../images/carts/rollinglawns.webp" alt="" width="960" height="600" decoding="async">
-          </figure>
-          <figure class="window window-mid">
-            <span class="window-bar">eddy-dev.netlify.app/grouchys</span>
-            <img src="../images/carts/grouchys.webp" alt="" width="960" height="600" decoding="async">
-          </figure>
-          <figure class="window window-front">
-            <span class="window-bar">eddy-dev.netlify.app/store</span>
-            <img src="../images/carts/kineta.webp" alt="" width="960" height="600" decoding="async">
+            <video src="../images/carts/rollinglawns.mp4" poster="../images/carts/rollinglawns.webp" width="960" height="600" muted loop playsinline preload="auto"></video>
           </figure>
         </div>
-      </div>
-
-      <div class="mate" id="mate" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z"/></svg>
-        <span>Eddy</span>
       </div>
     </section>
 
@@ -515,11 +491,6 @@
             <img src="../images/profile-web.jpg" alt="Eddy Ramos, smiling, wearing glasses and a navy jacket over a light blue shirt." width="640" height="640" loading="lazy" decoding="async">
           </figure>
         </div>
-
-        <details class="pin pin-left" data-at=".about-portrait|0.12|0.12|0|0">
-          <summary aria-label="Design note"><span aria-hidden="true">E</span></summary>
-          <p class="pin-note"><b>Eddy</b> On a phone this column stacks: the text first, then the photo, then the facts.</p>
-        </details>
       </div>
     </section>
 
@@ -580,11 +551,6 @@
           </div>
           <!-- Add a "Learning" row here when there are things you are working through. -->
         </dl>
-
-        <details class="pin" data-at=".toolkit > div|1|0|-30|17">
-          <summary aria-label="Design note"><span aria-hidden="true">E</span></summary>
-          <p class="pin-note"><b>Eddy</b> Every label sits in one fixed column, so all the lists start on the same line.</p>
-        </details>
       </div>
     </section>
 
@@ -781,18 +747,10 @@
                   <span class="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
-              <li>
-                <a href="https://wa.link/mn6ror" target="_blank" rel="noopener noreferrer">
-                  <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-                  <span class="link-label">WhatsApp</span>
-                  <span class="link-value">Message me<svg class="icon icon-out" aria-hidden="true"><use href="#i-external"/></svg></span>
-                  <span class="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
             </ul>
 
             <p class="contact-aside-note">
-              Email is the surest way to reach me. WhatsApp works too if it is quicker for you.
+              Email is the surest way to reach me.
             </p>
           </aside>
         </div>

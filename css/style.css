@@ -17,9 +17,6 @@
   --accent-wash: rgba(0, 114, 200, 0.09);
   --on-accent: #ffffff;
   --shadow-frame: 0 24px 50px -30px rgba(22, 22, 26, 0.4);
-  /* the second cursor, its notes and the measurements */
-  --mate: #c2410c;
-  --swatch-2: #0f7a55;
 
   --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", sans-serif;
@@ -43,8 +40,6 @@
   --accent-wash: rgba(58, 169, 240, 0.14);
   --on-accent: #0b1a25;
   --shadow-frame: 0 24px 50px -30px rgba(0, 0, 0, 0.8);
-  --mate: #ff8a5c;
-  --swatch-2: #45d39c;
 }
 
 /* -- 2. Base ------------------------------------------------------------- */
@@ -419,16 +414,15 @@ a {
 /* -- 6. Hero ------------------------------------------------------------- */
 
 .hero {
-  position: relative;
   padding-block: clamp(20px, 3vw, 36px) clamp(64px, 9vw, 120px);
   overflow-x: clip;
 }
 
-/* text on the left, the browser-window collage on the right; the last row
-   is flexible so the tall collage does not push the text rows apart */
+/* text on the left, the client site large on the right; the last row is
+   flexible so the window does not push the text rows apart */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
   grid-template-areas: "title visual" "copy visual" "media visual";
   column-gap: clamp(32px, 5vw, 72px);
@@ -439,7 +433,7 @@ a {
 
 .hero-title {
   grid-area: title;
-  font-size: clamp(2.7rem, 6.6vw, 6rem);
+  font-size: clamp(2.7rem, 6vw, 5.4rem);
   line-height: 0.98;
 }
 
@@ -457,16 +451,12 @@ a {
 .hero-title em {
   font-style: normal;
   color: var(--accent-ink);
-  transition: color 0.35s ease;
 }
-
-/* the second cursor recolours the word now and then */
-.hero-title em[data-swatch="1"] { color: var(--mate); }
-.hero-title em[data-swatch="2"] { color: var(--swatch-2); }
 
 .lede {
   max-width: 54ch;
   font-size: clamp(1.02rem, 1rem + 0.3vw, 1.2rem);
+  text-wrap: pretty;
 }
 
 .lede-secondary {
@@ -527,30 +517,28 @@ a {
   font-size: 1rem;
 }
 
-/* -- 6b. Hero collage: three builds as browser windows -------------------- */
+/* -- 6b. Hero window: the client site, playing --------------------------- */
 
 .hero-visual {
   grid-area: visual;
-  position: relative;
   align-self: center;
-  aspect-ratio: 10 / 9;
 }
 
 .window {
-  position: absolute;
-  width: 70%;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--rule);
   border-radius: 12px;
   background: var(--paper-raised);
   box-shadow: var(--shadow-frame);
-  animation: float 7s ease-in-out infinite alternate;
 }
 
-.window img {
+.window video {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
 .window-bar {
@@ -571,227 +559,6 @@ a {
   width: 30px;
   height: 8px;
   background: radial-gradient(circle, var(--rule) 3.5px, transparent 4px) 0 0 / 11px 8px repeat-x;
-}
-
-.window-back  { top: 0; left: 0; rotate: -4deg; }
-.window-mid   { top: 17%; right: 0; rotate: 3deg; animation-delay: -2.3s; }
-.window-front { bottom: 0; left: 13%; width: 72%; rotate: -1deg; animation-delay: -4.6s; }
-
-@keyframes float {
-  to { translate: 0 -10px; }
-}
-
-/* -- 6c. Design canvas: rulers, selection, notes, a second cursor ---------- */
-/* Everything here is drawn or placed by section 2b in main.js and hidden from
-   screen readers; the notes are real <details> so they work by keyboard. */
-
-.section-about,
-.section-toolkit {
-  position: relative;
-}
-
-/* Rulers only where there is a mouse and room for them. */
-.ruler {
-  display: none;
-  pointer-events: none;
-}
-
-@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-  html { scroll-padding-top: 112px; }
-
-  .ruler { display: block; }
-
-  .ruler-x {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    height: 20px;
-  }
-
-  .ruler-y {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 45;
-    width: 20px;
-    height: 100vh;
-  }
-}
-
-/* the selection box, with its four handles and a size tag */
-.select {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 20;
-  border: 1.5px solid var(--accent);
-  pointer-events: none;
-}
-
-.select.is-ready {
-  transition: translate 0.18s ease, width 0.18s ease, height 0.18s ease;
-}
-
-.select i {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border: 1.5px solid var(--accent);
-  background: var(--paper-raised);
-}
-
-.select i:nth-child(1) { top: -5px; left: -5px; }
-.select i:nth-child(2) { top: -5px; right: -5px; }
-.select i:nth-child(3) { bottom: -5px; left: -5px; }
-.select i:nth-child(4) { bottom: -5px; right: -5px; }
-
-.select span {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  translate: -50% 0;
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: 600 11px/1.5 var(--font-mono);
-  white-space: nowrap;
-}
-
-/* spacing measured on the live layout */
-.redline {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  color: var(--mate);
-}
-
-.redline::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 0 solid currentColor;
-}
-
-.redline-x::before { top: 50%; bottom: auto; border-top-width: 1px; }
-.redline-y::before { left: 50%; right: auto; border-left-width: 1px; }
-
-/* the end caps */
-.redline-x { height: 9px; border-inline: 1px solid currentColor; }
-.redline-y { width: 9px; border-block: 1px solid currentColor; }
-
-.redline span {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: var(--mate);
-  color: var(--paper);
-  font: 600 11px/1.5 var(--font-mono);
-}
-
-.redline-y span { left: calc(50% + 8px); translate: 0 -50%; }
-
-/* comment pins */
-.pin {
-  display: none;
-}
-
-.js .pin {
-  display: block;
-  position: absolute;
-  z-index: 25;
-}
-
-.pin summary {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid var(--paper);
-  border-radius: 50% 50% 50% 4px;
-  background: var(--mate);
-  color: var(--paper);
-  font: 700 13px var(--font-body);
-  list-style: none;
-  cursor: pointer;
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45);
-  transition: scale 0.2s ease;
-}
-
-.pin summary::-webkit-details-marker { display: none; }
-.pin summary:hover { scale: 1.1; }
-.pin summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-.pin-note {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: min(250px, 78vw);
-  padding: 12px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--paper-raised);
-  box-shadow: var(--shadow-frame);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.pin-left .pin-note { right: auto; left: 0; }
-
-.pin-note b {
-  display: block;
-  margin-bottom: 2px;
-  font-family: var(--font-display);
-}
-
-/* the second cursor, Eddy, who keeps editing the hero */
-.mate {
-  display: none;
-}
-
-.js .mate {
-  display: flex;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 22;
-  align-items: flex-start;
-  pointer-events: none;
-}
-
-.mate svg {
-  width: 24px;
-  height: 24px;
-  margin: -3px 0 0 -5px;
-  fill: var(--mate);
-  stroke: var(--paper);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
-}
-
-.mate span {
-  margin: 15px 0 0 -7px;
-  padding: 1px 8px;
-  border-radius: 3px 10px 10px;
-  background: var(--mate);
-  color: var(--paper);
-  font: 600 12px/1.6 var(--font-body);
-}
-
-.mate-ring {
-  position: absolute;
-  z-index: 21;
-  width: 36px;
-  height: 36px;
-  margin: -18px 0 0 -18px;
-  border: 2px solid var(--mate);
-  border-radius: 50%;
-  pointer-events: none;
 }
 
 /* -- 7. Section scaffolding ---------------------------------------------- */
