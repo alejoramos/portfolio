@@ -1,5 +1,5 @@
 // Eddy Ramos, media portfolio: loops that play while on screen, one shared
-// viewer, the before/after slider, the card flip and the thin scroll timeline.
+// viewer, the photo carousels, the card flip and the thin scroll timeline.
 // Every tile is a plain link to its file, so the page still works without JS.
 
 (() => {
@@ -81,11 +81,42 @@
     if (e.key === 'ArrowLeft') step(-1);
   });
 
-  // -- Then and Now: the range input moves the wipe ---------------------------
+  // -- Carousels: posts with several photos swipe like they do on Instagram ----
 
-  const compare = $('compare');
-  compare.querySelector('input').addEventListener('input', (e) => {
-    compare.style.setProperty('--w', e.target.value / 100);
+  const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  document.querySelectorAll('[data-carousel]').forEach((c) => {
+    const track = c.querySelector('.carousel-track');
+    const count = track.children.length;
+    const dots = document.createElement('div');
+    dots.className = 'carousel-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<i></i>'.repeat(count);
+    let cur = 0;
+
+    const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    const button = (cls, label, d, step) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `carousel-btn ${cls}`;
+      b.setAttribute('aria-label', label);
+      b.innerHTML = arrow(d);
+      b.addEventListener('click', () => go(cur + step));
+      return b;
+    };
+    const back = button('carousel-prev', 'Previous photo', 'M15 5l-7 7 7 7', -1);
+    const fwd = button('carousel-next', 'Next photo', 'M9 5l7 7-7 7', 1);
+    c.append(back, fwd, dots);
+
+    const sync = () => {
+      cur = Math.round(track.scrollLeft / track.clientWidth);
+      [...dots.children].forEach((dot, i) => dot.classList.toggle('is-on', i === cur));
+      back.disabled = cur === 0;
+      fwd.disabled = cur === count - 1;
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    sync();
+    c.classList.add('is-ready');
   });
 
   // -- 2FIT business card turns over -------------------------------------------
@@ -98,7 +129,7 @@
 
   // -- Scroll timeline and the active topic -------------------------------------
 
-  const secs = ['films', 'animation', 'design', 'sketchbook'].map($);
+  const secs = ['films', 'social', 'animation', 'design', 'sketchbook'].map($);
   const segs = [...document.querySelectorAll('.scrub span')];
   const links = [...document.querySelectorAll('.topics a')];
   const topics = $('topics');

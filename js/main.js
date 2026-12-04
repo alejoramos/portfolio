@@ -440,4 +440,50 @@
       if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
     });
   }
+
+  /* -- 7b. Certificate desk ---------------------------------------------- */
+  /* The index picks which certificate is on show. Without JS all are listed. */
+
+  var desk = document.getElementById('cert-desk');
+
+  if (desk) {
+    var picks = Array.prototype.slice.call(desk.querySelectorAll('.cert-pick'));
+    var stage = desk.querySelector('.cert-stage');
+    var hoverTimer;
+
+    var showCert = function (pick, animate) {
+      picks.forEach(function (other) {
+        var isIt = other === pick;
+        other.setAttribute('aria-pressed', isIt ? 'true' : 'false');
+        document.getElementById(other.getAttribute('aria-controls')).hidden = !isIt;
+      });
+      if (!animate) return;
+      var cert = document.getElementById(pick.getAttribute('aria-controls'));
+      cert.classList.remove('is-entering');
+      void cert.offsetWidth; // restart the animation
+      cert.classList.add('is-entering');
+    };
+
+    picks.forEach(function (pick) {
+      var choose = function () {
+        if (pick.getAttribute('aria-pressed') !== 'true') showCert(pick, true);
+      };
+
+      pick.addEventListener('click', function () {
+        choose();
+        // on a phone the certificate sits above the index, so bring it back up
+        if (stage.getBoundingClientRect().top < 0) {
+          stage.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        }
+      });
+
+      // a short wait so sweeping the mouse across the index does not flick through them
+      if (matchMedia('(hover: hover)').matches) {
+        pick.addEventListener('mouseenter', function () { hoverTimer = window.setTimeout(choose, 120); });
+        pick.addEventListener('mouseleave', function () { window.clearTimeout(hoverTimer); });
+      }
+    });
+
+    showCert(picks[0], false);
+  }
 })();

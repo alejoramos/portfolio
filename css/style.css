@@ -1428,26 +1428,47 @@ textarea {
 }
 
 /* -- 15b. Certifications ------------------------------------------------- */
-/* Rows, not a card grid: the rules between them do what a card border would. */
+/* A short index on the left and one certificate on show at the right, so the
+   section keeps its height as courses are added. Rows, not a card grid. */
 
-.certs {
-  list-style: none;
+.cert-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 80px);
   margin-top: clamp(8px, 1.5vw, 20px);
+}
+
+.cert-list {
+  list-style: none;
   border-top: 1px solid var(--rule);
 }
 
-.cert {
+.cert-pick {
   display: grid;
-  grid-template-columns: auto clamp(190px, 21vw, 290px) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(18px, 2.6vw, 38px);
-  padding: clamp(20px, 2.6vw, 32px) clamp(8px, 1.2vw, 16px);
-  margin-inline: clamp(-8px, -1.2vw, -16px);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(14px, 1.8vw, 22px);
+  width: 100%;
+  padding: clamp(16px, 1.8vw, 22px) clamp(10px, 1.2vw, 16px);
+  border: 0;
   border-bottom: 1px solid var(--rule);
-  transition: background-color 0.3s ease;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.cert:hover { background: var(--accent-wash); }
+.cert-pick:hover { background: var(--accent-wash); color: var(--ink); }
+
+/* The chosen course gets the accent edge, like a tab pulled out of a file. */
+.cert-pick[aria-pressed="true"] {
+  background: var(--accent-wash);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
 
 .cert-index {
   font-family: var(--font-mono);
@@ -1456,49 +1477,86 @@ textarea {
   transition: color 0.3s ease;
 }
 
-.cert:hover .cert-index { color: var(--accent); }
+.cert-pick:hover .cert-index,
+.cert-pick[aria-pressed="true"] .cert-index { color: var(--accent); }
+
+.cert-pick-en {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* The official name, as printed on the certificate. */
+.cert-pick-es {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.cert-pick-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* Stays in view while a long index scrolls past it. */
+.cert-stage {
+  position: sticky;
+  top: 112px;
+}
+
+.js .cert + .cert { margin-top: 0; }
+.cert + .cert { margin-top: clamp(40px, 5vw, 64px); }
 
 /* The certificate sits at a slight angle, the way a piece of paper would,
    and squares up when you go to open it. */
 .cert-shot {
   display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
   cursor: zoom-in;
   position: relative;
   line-height: 0;
-  transform: rotate(-1.4deg);
+  transform: rotate(-1.2deg);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cert:nth-child(even) .cert-shot { transform: rotate(1.2deg); }
+.cert-shot:hover,
+.cert-shot:focus-visible {
+  transform: rotate(0deg) scale(1.02);
+}
 
-/* No border of our own, since the certificate has a heavy frame already.
-   Slightly desaturated at rest so a column of them does not shout. */
+/* A new certificate is laid down on the desk. */
+.cert.is-entering .cert-shot {
+  animation: certIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes certIn {
+  from { opacity: 0; transform: translateY(16px) rotate(-3.5deg); }
+}
+
+/* No border of our own, since the certificate has a heavy frame already. */
 .cert-shot img {
   display: block;
   width: 100%;
   height: auto;
   background: #fff;
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
-  filter: saturate(0.72);
-  transition: box-shadow 0.35s ease, filter 0.35s ease;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.35s ease;
 }
 
 .cert-shot:hover img,
 .cert-shot:focus-visible img {
-  filter: saturate(1);
-  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, 0.7);
 }
 
-.cert-shot:hover,
-.cert-shot:focus-visible {
-  transform: rotate(0deg) scale(1.04);
-}
-
-
-/* Sits over the thumbnail on hover so it is obvious the image opens. */
+/* Sits over the certificate on hover so it is obvious the image opens. */
 .cert-zoom {
   position: absolute;
   inset: 0;
@@ -1519,15 +1577,23 @@ textarea {
 .cert-shot:hover .cert-zoom,
 .cert-shot:focus-visible .cert-zoom { opacity: 1; }
 
+.cert-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: clamp(22px, 2.6vw, 32px);
+}
+
 .cert-name {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
 
-/* Plain English for what the Spanish course name means. */
+/* The official Spanish name, as printed on the certificate. */
 .cert-what {
   margin-top: 6px;
   color: var(--ink-muted);
@@ -1568,25 +1634,19 @@ textarea {
 .cert-verify .icon { width: 14px; height: 14px; }
 
 @media (max-width: 860px) {
-  /* Number and document on the top line, then the name, then the meta,
-     rather than four columns squeezed into a phone. */
-  .cert {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 16px 20px;
-  }
+  /* One column: the certificate on top, the index under it to pick from. */
+  .cert-desk { grid-template-columns: minmax(0, 1fr); }
+  .cert-stage { position: static; order: -1; }
 
-  .cert-shot { grid-column: 2; width: min(230px, 100%); }
-  .cert-body { grid-column: 2; }
+  .cert-caption { flex-direction: column; gap: 10px; }
 
   .cert-meta {
-    grid-column: 2;
     text-align: left;
     white-space: normal;
   }
 
   .cert-issuer span { display: inline; margin-left: 8px; }
-  .cert-verify { margin-top: 8px; }
+  .cert-verify { margin-top: 4px; }
 }
 
 /* -- 15c. Lightbox ------------------------------------------------------- */
@@ -1596,6 +1656,7 @@ textarea {
   inset: 0;
   z-index: 200;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr); /* a sized cell, so the image's max-height: 100% works */
   place-items: center;
   padding: clamp(20px, 5vw, 64px);
   background: rgba(10, 10, 12, 0.92);

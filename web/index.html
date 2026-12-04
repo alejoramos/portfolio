@@ -555,8 +555,8 @@
     </section>
 
     <!-- ============================== CERTIFICATIONS ============================== -->
-    <!-- Course names stay in Spanish to match the certificates and their
-         verification pages. Thumbnails are 640px; the lightbox loads the full PNG. -->
+    <!-- Each course shows in English first, with the official Spanish name from
+         the certificate under it. Thumbnails are 640px; the lightbox loads the full PNG. -->
     <section class="section section-certs" id="certs">
       <div class="shell">
         <header class="section-head" data-reveal>
@@ -568,107 +568,144 @@
           </p>
         </header>
 
-        <ol class="certs" data-reveal>
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">01</span>
+        <!-- The index picks which certificate is on show (main.js 7b).
+             Without JS every certificate is listed. -->
+        <div class="cert-desk" id="cert-desk" data-reveal>
+          <ol class="cert-list" aria-label="Certificates">
+            <li><button class="cert-pick" type="button" aria-controls="cert-1" aria-pressed="true"><span class="cert-index" aria-hidden="true">01</span><span class="cert-pick-name"><span class="cert-pick-en">Web development with HTML</span><span class="cert-pick-es" lang="es">Desarrollo Web con HTML</span></span><span class="cert-pick-date">March 2026</span></button></li>
+            <li><button class="cert-pick" type="button" aria-controls="cert-2" aria-pressed="false"><span class="cert-index" aria-hidden="true">02</span><span class="cert-pick-name"><span class="cert-pick-en">JavaScript from scratch</span><span class="cert-pick-es" lang="es">Javascript desde cero</span></span><span class="cert-pick-date">March 2026</span></button></li>
+            <li><button class="cert-pick" type="button" aria-controls="cert-3" aria-pressed="false"><span class="cert-index" aria-hidden="true">03</span><span class="cert-pick-name"><span class="cert-pick-en">Advanced layout with HTML and CSS</span><span class="cert-pick-es" lang="es">Maquetador Web Avanzado</span></span><span class="cert-pick-date">May 2026</span></button></li>
+            <li><button class="cert-pick" type="button" aria-controls="cert-4" aria-pressed="false"><span class="cert-index" aria-hidden="true">04</span><span class="cert-pick-name"><span class="cert-pick-en">Advanced JavaScript development</span><span class="cert-pick-es" lang="es">Javascript Desarrollador Avanzado</span></span><span class="cert-pick-date">October 2026</span></button></li>
+            <li><button class="cert-pick" type="button" aria-controls="cert-5" aria-pressed="false"><span class="cert-index" aria-hidden="true">05</span><span class="cert-pick-name"><span class="cert-pick-en">Collaborative development with Git</span><span class="cert-pick-es" lang="es">Git: Desarrollo Colaborativo</span></span><span class="cert-pick-date">November 2026</span></button></li>
+          </ol>
 
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/desarrollo-web-html.png"
-                    aria-label="View the Desarrollo Web con HTML certificate full size">
-              <img src="../images/certs/desarrollo-web-html-thumb.jpg" alt="Certificate for Desarrollo Web con HTML, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
+          <div class="cert-stage">
+            <article class="cert" id="cert-1">
+              <button class="cert-shot" type="button" data-cert
+                      data-full="../images/certs/desarrollo-web-html.png"
+                      aria-label="View the Desarrollo Web con HTML certificate full size">
+                <img src="../images/certs/desarrollo-web-html-thumb.jpg" srcset="../images/certs/desarrollo-web-html-thumb.jpg 640w, ../images/certs/desarrollo-web-html.png 1920w" sizes="(max-width: 860px) 100vw, 46vw" alt="Certificate for Desarrollo Web con HTML, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
+                <span class="cert-zoom" aria-hidden="true">View</span>
+              </button>
 
-            <div class="cert-body">
-              <h3 class="cert-name">Desarrollo Web con HTML</h3>
-              <p class="cert-what">Web development with HTML</p>
-            </div>
+              <div class="cert-caption">
+                <div class="cert-body">
+                  <h3 class="cert-name">Web development with HTML</h3>
+                  <p class="cert-what" lang="es">Desarrollo Web con HTML</p>
+                </div>
 
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>March 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/82034" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
+                <div class="cert-meta">
+                  <p class="cert-issuer">EducaciónIT<span>March 2026</span></p>
+                  <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/82034" target="_blank" rel="noopener noreferrer">
+                    Verify
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
 
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">02</span>
+            <article class="cert" id="cert-2">
+              <button class="cert-shot" type="button" data-cert
+                      data-full="../images/certs/javascript-desde-cero.png"
+                      aria-label="View the Javascript desde cero certificate full size">
+                <img src="../images/certs/javascript-desde-cero-thumb.jpg" srcset="../images/certs/javascript-desde-cero-thumb.jpg 640w, ../images/certs/javascript-desde-cero.png 1920w" sizes="(max-width: 860px) 100vw, 46vw" alt="Certificate for Javascript desde cero, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
+                <span class="cert-zoom" aria-hidden="true">View</span>
+              </button>
 
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/javascript-desde-cero.png"
-                    aria-label="View the Javascript desde cero certificate full size">
-              <img src="../images/certs/javascript-desde-cero-thumb.jpg" alt="Certificate for Javascript desde cero, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
+              <div class="cert-caption">
+                <div class="cert-body">
+                  <h3 class="cert-name">JavaScript from scratch</h3>
+                  <p class="cert-what" lang="es">Javascript desde cero</p>
+                </div>
 
-            <div class="cert-body">
-              <h3 class="cert-name">Javascript desde cero</h3>
-              <p class="cert-what">JavaScript from scratch</p>
-            </div>
+                <div class="cert-meta">
+                  <p class="cert-issuer">EducaciónIT<span>March 2026</span></p>
+                  <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/80748" target="_blank" rel="noopener noreferrer">
+                    Verify
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
 
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>March 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/80748" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
+            <article class="cert" id="cert-3">
+              <button class="cert-shot" type="button" data-cert
+                      data-full="../images/certs/maquetador-web-avanzado.png"
+                      aria-label="View the Maquetador Web Avanzado certificate full size">
+                <img src="../images/certs/maquetador-web-avanzado-thumb.jpg" srcset="../images/certs/maquetador-web-avanzado-thumb.jpg 640w, ../images/certs/maquetador-web-avanzado.png 1920w" sizes="(max-width: 860px) 100vw, 46vw" alt="Certificate for Maquetador Web Avanzado, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
+                <span class="cert-zoom" aria-hidden="true">View</span>
+              </button>
 
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">03</span>
+              <div class="cert-caption">
+                <div class="cert-body">
+                  <h3 class="cert-name">Advanced layout with HTML and CSS</h3>
+                  <p class="cert-what" lang="es">Maquetador Web Avanzado</p>
+                </div>
 
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/maquetador-web-avanzado.png"
-                    aria-label="View the Maquetador Web Avanzado certificate full size">
-              <img src="../images/certs/maquetador-web-avanzado-thumb.jpg" alt="Certificate for Maquetador Web Avanzado, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
+                <div class="cert-meta">
+                  <p class="cert-issuer">EducaciónIT<span>May 2026</span></p>
+                  <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/84203" target="_blank" rel="noopener noreferrer">
+                    Verify
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
 
-            <div class="cert-body">
-              <h3 class="cert-name">Maquetador Web Avanzado</h3>
-              <p class="cert-what">Advanced layout with HTML and CSS</p>
-            </div>
+            <article class="cert" id="cert-4">
+              <button class="cert-shot" type="button" data-cert
+                      data-full="../images/certs/javascript-desarrollador-avanzado.png"
+                      aria-label="View the Javascript Desarrollador Avanzado certificate full size">
+                <img src="../images/certs/javascript-desarrollador-avanzado-thumb.jpg" srcset="../images/certs/javascript-desarrollador-avanzado-thumb.jpg 640w, ../images/certs/javascript-desarrollador-avanzado.png 1920w" sizes="(max-width: 860px) 100vw, 46vw" alt="Certificate for Javascript Desarrollador Avanzado, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
+                <span class="cert-zoom" aria-hidden="true">View</span>
+              </button>
 
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>May 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/84203" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
+              <div class="cert-caption">
+                <div class="cert-body">
+                  <h3 class="cert-name">Advanced JavaScript development</h3>
+                  <p class="cert-what" lang="es">Javascript Desarrollador Avanzado</p>
+                </div>
 
-          <li class="cert">
-            <span class="cert-index" aria-hidden="true">04</span>
+                <div class="cert-meta">
+                  <p class="cert-issuer">EducaciónIT<span>October 2026</span></p>
+                  <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/85635" target="_blank" rel="noopener noreferrer">
+                    Verify
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
 
-            <button class="cert-shot" type="button" data-cert
-                    data-full="images/certs/javascript-desarrollador-avanzado.png"
-                    aria-label="View the Javascript Desarrollador Avanzado certificate full size">
-              <img src="../images/certs/javascript-desarrollador-avanzado-thumb.jpg" alt="Certificate for Javascript Desarrollador Avanzado, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
-              <span class="cert-zoom" aria-hidden="true">View</span>
-            </button>
+            <article class="cert" id="cert-5">
+              <button class="cert-shot" type="button" data-cert
+                      data-full="../images/certs/git-desarrollo-colaborativo.png"
+                      aria-label="View the Git: Desarrollo Colaborativo certificate full size">
+                <img src="../images/certs/git-desarrollo-colaborativo-thumb.jpg" srcset="../images/certs/git-desarrollo-colaborativo-thumb.jpg 640w, ../images/certs/git-desarrollo-colaborativo.png 1920w" sizes="(max-width: 860px) 100vw, 46vw" alt="Certificate for Git: Desarrollo Colaborativo, issued to Alejandro Ramos by EducaciónIT." width="640" height="494" loading="lazy" decoding="async">
+                <span class="cert-zoom" aria-hidden="true">View</span>
+              </button>
 
-            <div class="cert-body">
-              <h3 class="cert-name">Javascript Desarrollador Avanzado</h3>
-              <p class="cert-what">Advanced JavaScript development</p>
-            </div>
+              <div class="cert-caption">
+                <div class="cert-body">
+                  <h3 class="cert-name">Collaborative development with Git</h3>
+                  <p class="cert-what" lang="es">Git: Desarrollo Colaborativo</p>
+                </div>
 
-            <div class="cert-meta">
-              <p class="cert-issuer">EducaciónIT<span>October 2026</span></p>
-              <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/85635" target="_blank" rel="noopener noreferrer">
-                Verify
-                <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </li>
-        </ol>
+                <div class="cert-meta">
+                  <p class="cert-issuer">EducaciónIT<span>November 2026</span></p>
+                  <a class="cert-verify" href="https://www.educacionit.com/perfil/alejandro-ramos-1107131/certificado/86322" target="_blank" rel="noopener noreferrer">
+                    Verify
+                    <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+                    <span class="sr-only">(opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 

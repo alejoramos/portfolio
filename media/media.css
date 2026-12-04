@@ -353,67 +353,82 @@ figcaption .meta::after { content: "\A"; white-space: pre; }
 .btn-light { border-color: var(--text); background: var(--text); color: var(--bg); }
 .btn-light:hover { border-color: var(--red); background: var(--red); }
 
-/* -- Design: before / after and the business card ------------------------------- */
+/* -- Social media: carousels that swipe like an Instagram post ------------------ */
 
-.compare {
+.carousel {
   position: relative;
   overflow: hidden;
   aspect-ratio: var(--ar);
   border-radius: 6px;
   background: #000;
 }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.compare-after { clip-path: inset(0 calc((1 - var(--w)) * 100%) 0 0); }
 
-.compare-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--w) * 100%);
-  width: 2px;
-  margin-left: -1px;
-  background: var(--red);
-  pointer-events: none;
+.carousel-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
 }
-.compare-line::after {
-  content: "";
+/* the scrollbar stays until the arrows and dots exist to replace it */
+.carousel.is-ready .carousel-track { scrollbar-width: none; }
+.carousel.is-ready .carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  scroll-snap-align: start;
+}
+
+.carousel-btn {
   position: absolute;
   top: 50%;
-  left: 50%;
+  display: grid;
+  place-items: center;
   width: 34px;
   height: 34px;
-  margin: -17px 0 0 -17px;
+  margin-top: -17px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background:
-    linear-gradient(135deg, transparent 45%, #fff 45% 55%, transparent 55%) 9px 50% / 7px 7px no-repeat,
-    var(--red);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.88);
+  color: #0a0a0c;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
 }
+.carousel-btn svg { width: 16px; height: 16px; }
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+.carousel:hover .carousel-btn, .carousel-btn:focus-visible { opacity: 1; }
+.carousel-btn:hover { background: var(--red); color: #fff; }
+.carousel .carousel-btn:disabled { opacity: 0; pointer-events: none; }
+/* on touch screens a swipe does the job */
+@media (hover: none) { .carousel-btn { display: none; } }
 
-.compare-tag {
+.carousel-dots {
   position: absolute;
-  top: 10px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.65);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
   pointer-events: none;
 }
-.compare-tag-edit { left: 10px; }
-.compare-tag-orig { right: 10px; }
-
-/* an invisible range input over the whole photo does the dragging */
-.compare-range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
+.carousel-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.2s;
 }
-.compare:has(.compare-range:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+.carousel-dots i.is-on { background: #fff; }
+
+/* -- Design: the business card ------------------------------- */
 
 /* the 2FIT pair takes one extra gap so it lines up with its neighbour */
 .piece-2fit { flex-basis: var(--gap); }
