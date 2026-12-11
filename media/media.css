@@ -333,8 +333,21 @@ figcaption .meta::after { content: "\A"; white-space: pre; }
   line-height: 0.95;
   text-transform: uppercase;
 }
-.film-info .meta { display: block; margin: 16px 0 14px; }
+.film-info .meta, .series-info .meta { display: block; margin: 16px 0 14px; }
 .film-text { margin-bottom: 28px; color: var(--soft); font-size: 18px; }
+
+/* -- Animation: a vertical series, two episodes beside its credits -------------- */
+
+.series {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  margin-bottom: clamp(56px, 8vw, 112px);
+}
+.series-eps { display: flex; gap: var(--gap); align-items: flex-start; }
+.series-eps .piece { flex: 1 1 0; }
+.series-info .film-text { margin-bottom: 16px; }
 
 .btn {
   display: inline-flex;
@@ -671,7 +684,8 @@ figcaption .step { display: inline; margin-right: 10px; }
 
   .hero-copy { grid-template-columns: minmax(0, 1fr); }
 
-  .film, .film-flip { grid-template-columns: minmax(0, 1fr); }
+  .film, .film-flip, .series { grid-template-columns: minmax(0, 1fr); }
+  .series-info { order: -1; }
   .film-flip .film-screen { order: 0; }
 
   .row, .brand-pair { flex-direction: column; }
